@@ -60,7 +60,7 @@ public class Values extends ForeignObject {
      * You should generally not try to catch this; this exception indicates code
      * error rather than an unavoidable runtime error.
      */
-    public class ValuesKeyAlreadyExists extends RuntimeException {
+    public static class ValuesKeyAlreadyExists extends RuntimeException {
         public ValuesKeyAlreadyExists() {
         }
 
@@ -78,7 +78,7 @@ public class Values extends ForeignObject {
      * You should generally not try to catch this; this exception indicates code
      * error rather than an unavoidable runtime error.
      */
-    public class AtException extends RuntimeException {
+    public static class AtException extends RuntimeException {
         public AtException(Key k) {
             super(String.format("key: %s", k));
         }

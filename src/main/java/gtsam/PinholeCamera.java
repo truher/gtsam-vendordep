@@ -27,6 +27,10 @@ public class PinholeCamera<T> extends ForeignObject {
         }
     }
 
+    /** Thrown if the landmark is behind the camera. */
+    public static class CheiralityException extends RuntimeException {
+    }
+
     private PinholeCamera(MemorySegment p, MethodHandle deleter) {
         super(p, deleter);
     }
@@ -39,7 +43,11 @@ public class PinholeCamera<T> extends ForeignObject {
     }
 
     public Point2 project(Point3 pw) {
-        return new Point2((MemorySegment) FF.PinholeCameraCal3DS2_project.invoke(ptr, pw.ptr));
+        MemorySegment p = (MemorySegment) FF.PinholeCameraCal3DS2_project.invoke(ptr, pw.ptr);
+        if (p.equals(MemorySegment.NULL)) {
+            throw new CheiralityException();
+        }
+        return new Point2(p);
     }
 
 }

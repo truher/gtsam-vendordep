@@ -7,15 +7,12 @@ import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 
-import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 /**
- * Camera calibration type.
- * 
- * TODO: add more types (e.g. without distortion, fisheye)
+ * Camera calibration, using Brown-Conrady model.
  */
-public class Cal3DS2 extends ForeignObject implements Manifold<Cal3DS2, Vector9> {
+public class Cal3DS2 extends Cal3 implements Manifold<Cal3DS2, Vector9> {
     public enum FF {
         Cal3DS2(ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,
@@ -34,8 +31,11 @@ public class Cal3DS2 extends ForeignObject implements Manifold<Cal3DS2, Vector9>
         Cal3DS2_calibrateH(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         Cal3DS2_D2d_calibration(ADDRESS, ADDRESS, ADDRESS),
         Cal3DS2_D2d_intrinsic(ADDRESS, ADDRESS, ADDRESS),
-        Cal3DS2_k(ADDRESS, ADDRESS),
-        Cal3DS2_K(ADDRESS, ADDRESS);
+        Cal3DS2_k1(JAVA_DOUBLE, ADDRESS),
+        Cal3DS2_k2(JAVA_DOUBLE, ADDRESS),
+        Cal3DS2_p1(JAVA_DOUBLE, ADDRESS),
+        Cal3DS2_p2(JAVA_DOUBLE, ADDRESS),
+        Cal3DS2_k(ADDRESS, ADDRESS);
 
         private final MethodHandle h;
 
@@ -158,11 +158,27 @@ public class Cal3DS2 extends ForeignObject implements Manifold<Cal3DS2, Vector9>
         return new Matrix((MemorySegment) FF.Cal3DS2_D2d_intrinsic.invoke(ptr, p.ptr));
     }
 
-    public Vector4 k() {
-        return new Vector4((MemorySegment) FF.Cal3DS2_k.invoke(ptr));
+    /** First distortion coefficient */
+    public double k1() {
+        return (double) FF.Cal3DS2_k1.invoke(ptr);
     }
 
-    public Matrix3 K() {
-        return new Matrix3((MemorySegment) FF.Cal3DS2_K.invoke(ptr));
+    /** Second distortion coefficient */
+    public double k2() {
+        return (double) FF.Cal3DS2_k2.invoke(ptr);
+    }
+
+    /** First tangential distortion coefficient */
+    public double p1() {
+        return (double) FF.Cal3DS2_p1.invoke(ptr);
+    }
+
+    /** Second tangential distortion coefficient */
+    public double p2() {
+        return (double) FF.Cal3DS2_p2.invoke(ptr);
+    }
+
+    public Vector4 k() {
+        return new Vector4((MemorySegment) FF.Cal3DS2_k.invoke(ptr));
     }
 }
