@@ -42,15 +42,10 @@ public class BatchFixedLagSmootherExtraTest {
     @Test
     void testCatch1() {
         // this triggers IndeterminateSystemException in update()
-        // due to the low "between" noise and high prior noise.
+        // because there's no prior.
         BatchFixedLagSmoother smoother = new BatchFixedLagSmoother(
                 0.2, new LevenbergMarquardtParams());
         NonlinearFactorGraph newFactors = new NonlinearFactorGraph();
-        // note very high noise here
-        newFactors.addPrior(
-                Key.X(0l),
-                new Pose2(0, 0, 0),
-                Diagonal.Sigmas(new Vector3(100, 100, 100)));
         newFactors.add(BetweenFactorPose2.newBetweenFactorPose2(
                 Key.X(0l),
                 Key.X(20000l),

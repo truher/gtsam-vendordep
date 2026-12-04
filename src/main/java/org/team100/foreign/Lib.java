@@ -17,14 +17,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HexFormat;
 
-/**
- * Requires the correct java version,
- * so I set it to 25 in build.gradle.
- */
 public class Lib {
     public static final Arena arena = Arena.ofAuto();
 
-    public static final SymbolLookup lib = load();
+    private static final SymbolLookup lib = load();
 
     private static void otool(Path path) {
         try {
@@ -187,7 +183,6 @@ public class Lib {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
 
         System.out.println("===shared===");
         Path p2 = Paths.get("build/libs/gtsamwrapper/shared/");
