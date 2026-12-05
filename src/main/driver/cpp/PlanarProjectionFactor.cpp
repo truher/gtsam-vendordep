@@ -8,39 +8,43 @@
 #include <gtsam/slam/PlanarProjectionFactor.h>
 
 extern "C" {
-/**
- * Returns a pointer to a heap-allocated shared pointer to the factor, so that
- * Java can manage the lifespan of the shared pointer.
- *
- * TODO: actually do that.
- *
- * @param key  pass-by-value since it's a primitive typedef
- */
 std::shared_ptr<gtsam::PlanarProjectionFactor1>* PlanarProjectionFactor1(  //
     const gtsam::Key poseKey,                                              //
     const gtsam::Point3* landmark,                                         //
     const gtsam::Point2* measured,                                         //
     const gtsam::Pose3* bTc,                                               //
     const gtsam::Cal3DS2* calib,                                           //
-    const gtsam::SharedNoiseModel* model) {
-    // Because we want to pass this back as a shared pointer,
-    // we need to create it here, and pass a pointer to it.
-    return new std::shared_ptr<gtsam::PlanarProjectionFactor1>(  //
-        new gtsam::PlanarProjectionFactor1(                      //
+    const gtsam::SharedNoiseModel* model) {                                //
+    return new std::shared_ptr<gtsam::PlanarProjectionFactor1>(            //
+        new gtsam::PlanarProjectionFactor1(                                //
             poseKey, *landmark, *measured, *bTc, *calib, *model));
 }
-/**
- * OptionalMatrixType is typedef Matrix*
- *
- * TODO: maybe this should be Vector instead of Vector2
- */
-gtsam::Vector2* PlanarProjectionFactor1_evaluateError(
-    gtsam::PlanarProjectionFactor1* p,  //
-    const gtsam::Pose2* wTb,            //
-    gtsam::Matrix* HwTb) {
+gtsam::Vector2* PlanarProjectionFactor1_evaluateError(  //
+    gtsam::PlanarProjectionFactor1* p,                  //
+    const gtsam::Pose2* wTb,                            //
+    gtsam::Matrix* HwTb) {                              //
     return new gtsam::Vector2(p->evaluateError(*wTb, *HwTb));
 }
-
+std::shared_ptr<gtsam::PlanarProjectionFactor2>* PlanarProjectionFactor2(  //
+    const gtsam::Key poseKey,                                              //
+    const gtsam::Key landmarkKey,                                          //
+    const gtsam::Point2* measured,                                         //
+    const gtsam::Pose3* bTc,                                               //
+    const gtsam::Cal3DS2* calib,                                           //
+    const gtsam::SharedNoiseModel* model) {                                //
+    return new std::shared_ptr<gtsam::PlanarProjectionFactor2>(            //
+        new gtsam::PlanarProjectionFactor2(                                //
+            poseKey, landmarkKey, *measured, *bTc, *calib, *model));
+}
+gtsam::Vector2* PlanarProjectionFactor2_evaluateError(  //
+    gtsam::PlanarProjectionFactor2* p,                  //
+    const gtsam::Pose2* wTb,                            //
+    const gtsam::Point3* landmark,                      //
+    gtsam::Matrix* HwTb,                                //
+    gtsam::Matrix* Hlandmark) {                         //
+    return new gtsam::Vector2(                          //
+        p->evaluateError(*wTb, *landmark, *HwTb, *Hlandmark));
+}
 std::shared_ptr<gtsam::PlanarProjectionFactor3>* PlanarProjectionFactor3(  //
     const gtsam::Key poseKey,                                              //
     const gtsam::Key offsetKey,                                            //
@@ -60,7 +64,7 @@ gtsam::Vector* PlanarProjectionFactor3_evaluateError(  //
     gtsam::Matrix* HwTb,                               //
     gtsam::Matrix* HbTc,                               //
     gtsam::Matrix* Hcalib) {                           //
-    return new gtsam::Vector(
+    return new gtsam::Vector(                          //
         p->evaluateError(*wTb, *bTc, *calib, *HwTb, *HbTc, *Hcalib));
 }
 }

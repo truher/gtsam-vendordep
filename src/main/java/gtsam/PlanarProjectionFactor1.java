@@ -65,7 +65,6 @@ public class PlanarProjectionFactor1 extends NonlinearFactor {
     }
 
     public Vector2 evaluateError(Pose2 pose, Matrix H) {
-        // TODO: maybe this should be Vector instead of Vector2
         return new Vector2(
                 (MemorySegment) FF.PlanarProjectionFactor1_evaluateError.invoke(
                         ptr, pose.ptr, H.ptr));
