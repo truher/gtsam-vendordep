@@ -9,7 +9,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class LevenbergMarquardtOptimizer extends NonlinearOptimizer {
-    public enum FF {
+    private enum FF {
         LevenbergMarquardtOptimizer(ADDRESS, ADDRESS, ADDRESS),
         LevenbergMarquardtOptimizer_delete(null, ADDRESS),
         LevenbergMarquardtOptimizer3(ADDRESS, ADDRESS, ADDRESS, ADDRESS),

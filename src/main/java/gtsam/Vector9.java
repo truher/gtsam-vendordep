@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
 
 // TODO: finish implementation
 public class Vector9 extends ForeignObject implements VectorType<Vector9> {
-    public enum FF {
+    private enum FF {
         Vector9(ADDRESS),
         Vector9_delete(null, ADDRESS),
         Vector9_at(JAVA_DOUBLE, ADDRESS, JAVA_INT),

@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
 
 /** https://en.wikipedia.org/wiki/Marginal_distribution */
 public class Marginals extends ForeignObject {
-    public enum FF {
+    private enum FF {
         MarginalsCholesky(ADDRESS, ADDRESS, ADDRESS),
         MarginalsQR(ADDRESS, ADDRESS, ADDRESS),
         Marginals_delete(null, ADDRESS),

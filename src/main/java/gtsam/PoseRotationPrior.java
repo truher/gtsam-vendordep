@@ -10,7 +10,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class PoseRotationPrior<T> extends NonlinearFactor {
-    public enum FF {
+    private enum FF {
         PoseRotationPriorPose2(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS);
 
         private final MethodHandle h;

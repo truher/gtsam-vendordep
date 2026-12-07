@@ -17,7 +17,7 @@ import org.team100.foreign.Lib;
  */
 public class Point3 extends ForeignObject
         implements LieGroup<Point3, Vector3> {
-    public enum FF {
+    private enum FF {
         Point3(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Point3_delete(null, ADDRESS),
         Point3_x(JAVA_DOUBLE, ADDRESS),

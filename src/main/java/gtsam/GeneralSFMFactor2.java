@@ -10,7 +10,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class GeneralSFMFactor2<T> extends NonlinearFactor {
-    public enum FF {
+    private enum FF {
         GeneralSFMFactor2Cal3DS2(
                 ADDRESS, ADDRESS, ADDRESS, JAVA_LONG, JAVA_LONG, JAVA_LONG),
         GeneralSFMFactor2Cal3DS2_evaluateError(

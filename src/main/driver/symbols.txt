@@ -7,6 +7,7 @@ BatchFixedLagSmoother_getFactors
 BatchFixedLagSmoother_update
 BatchFixedLagSmoother_updateFactorIndices
 BearingRangeFactorPose2Point2
+BearingRangeFactorPose3Point3
 BetweenFactorDouble
 BetweenFactorDouble_evaluateError
 BetweenFactorDouble_evaluateErrorH
@@ -455,6 +456,10 @@ Pose3_transformToH
 Pose3_translation
 Pose3_translationH
 PoseRotationPriorPose2
+PoseToPointFactorPose2Point2
+PoseToPointFactorPose2Point2_evaluateError
+PoseToPointFactorPose3Point3
+PoseToPointFactorPose3Point3_evaluateError
 PriorFactorCal3DS2
 PriorFactorDouble
 PriorFactorPoint2

@@ -17,7 +17,7 @@ import org.team100.foreign.Lib;
  * since we're not using TBB, this is just std::vector<Key>;
  */
 public class KeyVector extends ForeignObject {
-    public enum FF {
+    private enum FF {
         KeyVector(ADDRESS),
         KeyVector_delete(null, ADDRESS),
         KeyVector_push_back(null, ADDRESS, JAVA_LONG),

@@ -10,7 +10,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class ISAM2Result extends ForeignObject {
-    public enum FF {
+    private enum FF {
         ISAM2Result_delete(null, ADDRESS),
         ISAM2Result_newFactorsIndices(ADDRESS, ADDRESS);
 

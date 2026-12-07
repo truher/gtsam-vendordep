@@ -11,7 +11,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class BearingRangeFactorPose2Point2 extends NoiseModelFactor {
-    public enum FF {
+    private enum FF {
         BearingRangeFactorPose2Point2(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS, JAVA_DOUBLE, ADDRESS);
 
         private final MethodHandle h;
@@ -29,6 +29,7 @@ public class BearingRangeFactorPose2Point2 extends NoiseModelFactor {
         super(p);
     }
 
+    /** Noise model should have two dimensions, (bearing, range). */
     public static shared_ptr<BearingRangeFactorPose2Point2> newBearingRangeFactorPose2Point2(
             Key key1,
             Key key2,

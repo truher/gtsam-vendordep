@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Matrix2 extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Matrix2(ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE,
                 JAVA_DOUBLE, JAVA_DOUBLE),

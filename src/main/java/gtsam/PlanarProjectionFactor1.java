@@ -29,7 +29,7 @@ import org.team100.foreign.Lib;
  * anyway.
  */
 public class PlanarProjectionFactor1 extends NonlinearFactor {
-    public enum FF {
+    private enum FF {
         PlanarProjectionFactor1(
                 ADDRESS, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         PlanarProjectionFactor1_evaluateError(
@@ -68,7 +68,6 @@ public class PlanarProjectionFactor1 extends NonlinearFactor {
         return new Vector2(
                 (MemorySegment) FF.PlanarProjectionFactor1_evaluateError.invoke(
                         ptr, pose.ptr, H.ptr));
-
     }
 
 }

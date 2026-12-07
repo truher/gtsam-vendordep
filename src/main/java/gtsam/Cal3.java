@@ -11,7 +11,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Cal3 extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Cal3(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Cal3_delete(null, ADDRESS),
         Cal3_fx(JAVA_DOUBLE, ADDRESS),

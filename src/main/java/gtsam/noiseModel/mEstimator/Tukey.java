@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class Tukey extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Tukey_Create(ADDRESS, JAVA_DOUBLE);
 
         private final MethodHandle h;

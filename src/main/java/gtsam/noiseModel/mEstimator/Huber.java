@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class Huber extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Huber_Create(ADDRESS, JAVA_DOUBLE),
         noiseModel_mEstimator_Huber_CreateScalar(ADDRESS, JAVA_DOUBLE);
 

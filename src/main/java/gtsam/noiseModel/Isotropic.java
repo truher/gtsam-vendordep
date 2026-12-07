@@ -14,7 +14,7 @@ import org.team100.foreign.Lib;
 import gtsam.shared_ptr;
 
 public class Isotropic extends Diagonal {
-    public enum FF {
+    private enum FF {
         noiseModel_Isotropic_Sigma(ADDRESS, JAVA_INT, JAVA_DOUBLE, JAVA_BOOLEAN),
         noiseModel_Isotropic_Variance(ADDRESS, JAVA_INT, JAVA_DOUBLE, JAVA_BOOLEAN),
         noiseModel_Isotropic_Precision(ADDRESS, JAVA_INT, JAVA_DOUBLE, JAVA_BOOLEAN);

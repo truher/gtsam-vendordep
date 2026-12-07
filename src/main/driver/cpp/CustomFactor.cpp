@@ -1,8 +1,9 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
-#include <gtsam/inference/Key.h>
+#include <gtsam/base/types.h>
 #include <gtsam/linear/NoiseModel.h>
 #include <gtsam/nonlinear/CustomFactor.h>
+
+#include <cmath>
 
 extern "C" {
 
@@ -27,7 +28,7 @@ extern "C" {
  *
  * Making this copy is quite slow (about 10% in my test), so it
  * would be good to find a way to eliminate it.
- * 
+ *
  * In gtsam dc5246a the jacobian was made OptionalJacobianVector,
  * so we unpack it here to pass as a plain pointer.
  */
@@ -41,10 +42,12 @@ std::shared_ptr<gtsam::CustomFactor>* CustomFactor(
         new gtsam::CustomFactor(                                      //
             *noiseModel,                                              //
             *keys,                                                    //
-            [errorFunction](const gtsam::CustomFactor& factor,        //
-                            const gtsam::Values& v,                   //
-                            const gtsam::OptionalJacobianVector H) -> gtsam::Vector {
-                return gtsam::Vector(*(errorFunction(&factor, &v, H.has_value() ? &H->get() : nullptr)));
+            [errorFunction](
+                const gtsam::CustomFactor& factor,  //
+                const gtsam::Values& v,             //
+                const gtsam::OptionalJacobianVector H) -> gtsam::Vector {
+                return gtsam::Vector(*(errorFunction(
+                    &factor, &v, H.has_value() ? &H->get() : nullptr)));
             }));
 }
 }

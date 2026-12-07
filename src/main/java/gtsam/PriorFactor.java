@@ -16,7 +16,7 @@ import org.team100.foreign.Lib;
  * TODO: add methods, make separate classes.
  */
 public class PriorFactor<T> extends NoiseModelFactor {
-    public enum FF {
+    private enum FF {
         PriorFactorDouble(ADDRESS, JAVA_LONG, JAVA_DOUBLE, ADDRESS),
         PriorFactorPoint2(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         PriorFactorPoint3(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),

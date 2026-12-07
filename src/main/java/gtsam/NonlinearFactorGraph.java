@@ -15,7 +15,7 @@ import org.team100.foreign.Lib;
  * use the superclass, FactorGraph
  */
 public class NonlinearFactorGraph extends FactorGraph {
-    public enum FF {
+    private enum FF {
         NonlinearFactorGraph(ADDRESS),
         NonlinearFactorGraph_delete(null, ADDRESS),
         /** Expects shared_ptr<T extends NonlinearFactor>* */

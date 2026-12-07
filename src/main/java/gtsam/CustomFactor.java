@@ -10,7 +10,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class CustomFactor extends NonlinearFactor {
-    public enum FF {
+    private enum FF {
         CustomFactor(ADDRESS, ADDRESS, ADDRESS, ADDRESS);
 
         private final MethodHandle h;

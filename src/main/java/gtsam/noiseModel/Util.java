@@ -13,7 +13,7 @@ import gtsam.Matrix;
 import gtsam.Vector;
 
 public class Util {
-    public enum FF {
+    private enum FF {
         noiseModel_matchesDimensionDouble(JAVA_BOOLEAN, ADDRESS, JAVA_DOUBLE),
         noiseModel_matchesDimensionVector(JAVA_BOOLEAN, ADDRESS, ADDRESS),
         noiseModel_matchesDimensionMatrix(JAVA_BOOLEAN, ADDRESS, ADDRESS);

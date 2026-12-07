@@ -20,7 +20,7 @@ import gtsam.shared_ptr;
  * arguments.
  */
 public class Diagonal extends Gaussian {
-    public enum FF {
+    private enum FF {
         noiseModel_Diagonal_SigmasVector(ADDRESS, ADDRESS, JAVA_BOOLEAN),
         noiseModel_Diagonal_SigmasVector1(ADDRESS, ADDRESS, JAVA_BOOLEAN),
         noiseModel_Diagonal_SigmasVector2(ADDRESS, ADDRESS, JAVA_BOOLEAN),

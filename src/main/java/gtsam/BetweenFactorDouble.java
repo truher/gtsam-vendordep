@@ -12,7 +12,7 @@ import org.team100.foreign.Lib;
 
 public class BetweenFactorDouble extends NoiseModelFactor {
 
-    public enum FF {
+    private enum FF {
         BetweenFactorDouble(ADDRESS, JAVA_LONG, JAVA_LONG, JAVA_DOUBLE, ADDRESS),
         BetweenFactorDouble_evaluateError(ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE),
         BetweenFactorDouble_evaluateErrorH(ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, ADDRESS, ADDRESS);

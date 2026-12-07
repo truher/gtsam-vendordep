@@ -9,7 +9,7 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class GaussNewtonOptimizer extends NonlinearOptimizer {
-    public enum FF {
+    private enum FF {
         GaussNewtonOptimizer(ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         GaussNewtonOptimizer_delete(null, ADDRESS);
 

@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
  * Camera calibration, using Brown-Conrady model.
  */
 public class Cal3DS2 extends Cal3 implements Manifold<Cal3DS2, Vector9> {
-    public enum FF {
+    private enum FF {
         Cal3DS2(ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,

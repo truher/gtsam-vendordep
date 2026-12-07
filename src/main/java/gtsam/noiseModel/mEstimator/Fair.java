@@ -12,7 +12,7 @@ import org.team100.foreign.Lib;
 import gtsam.shared_ptr;
 
 public class Fair extends Base {
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Fair_Create(ADDRESS, JAVA_DOUBLE);
 
         private final MethodHandle h;

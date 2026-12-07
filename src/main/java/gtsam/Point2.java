@@ -15,7 +15,7 @@ import org.team100.foreign.Lib;
 // TOOD: implement VectorType
 public class Point2 extends ForeignObject
         implements LieGroup<Point2, Vector2> {
-    public enum FF {
+    private enum FF {
         Point2(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE),
         Point2_delete(null, ADDRESS),
         Point2_plus(ADDRESS, ADDRESS, ADDRESS),

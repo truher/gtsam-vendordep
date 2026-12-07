@@ -1,7 +1,9 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/geometry/Rot3.h>
 #include <gtsam/slam/BetweenFactor.h>
+
+#include <cmath>
 
 extern "C" {
 std::shared_ptr<gtsam::BetweenFactor<gtsam::Rot3>>* BetweenFactorRot3(

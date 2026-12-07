@@ -11,7 +11,7 @@ import org.team100.foreign.Lib;
 
 public class ISAM2Params extends ForeignObject {
 
-    public enum FF {
+    private enum FF {
         ISAM2Params(ADDRESS),
         ISAM2Params_delete(null, ADDRESS);
 

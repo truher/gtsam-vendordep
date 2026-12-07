@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Rot2 extends ForeignObject implements LieGroup<Rot2, Vector1> {
-    public enum FF {
+    private enum FF {
         Rot2(ADDRESS, JAVA_DOUBLE),
         Rot2_delete(null, ADDRESS),
         Rot2_theta(JAVA_DOUBLE, ADDRESS),

@@ -11,7 +11,7 @@ import org.team100.foreign.Lib;
 
 public class BetweenFactorRot3 extends NoiseModelFactor {
 
-    public enum FF {
+    private enum FF {
         BetweenFactorRot3(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS, ADDRESS),
         BetweenFactorRot3_evaluateError(ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         BetweenFactorRot3_evaluateErrorH(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);

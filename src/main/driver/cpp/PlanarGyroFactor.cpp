@@ -1,6 +1,8 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/navigation/PlanarGyroFactor.h>
+
+#include <cmath>
 
 extern "C" {
 std::shared_ptr<gtsam::PlanarGyroParams>* PlanarGyroParams(

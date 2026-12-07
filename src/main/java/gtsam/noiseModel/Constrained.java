@@ -15,7 +15,7 @@ import gtsam.Vector;
 import gtsam.shared_ptr;
 
 public class Constrained extends Diagonal {
-    public enum FF {
+    private enum FF {
         noiseModel_Constrained_MixedSigmasDoubleVector(ADDRESS, JAVA_DOUBLE, ADDRESS),
         noiseModel_Constrained_MixedSigmasVectorVector(ADDRESS, ADDRESS, ADDRESS),
         noiseModel_Constrained_MixedSigmasVector(ADDRESS, ADDRESS),

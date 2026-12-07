@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class Cauchy extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Cauchy_Create(ADDRESS, JAVA_DOUBLE);
 
         private final MethodHandle h;

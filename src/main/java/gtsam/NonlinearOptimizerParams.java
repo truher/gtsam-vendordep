@@ -15,7 +15,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public abstract class NonlinearOptimizerParams extends ForeignObject {
-    public enum FF {
+    private enum FF {
         NonlinearOptimizerParams_getMaxIterations(JAVA_LONG, ADDRESS),
         NonlinearOptimizerParams_getRelativeErrorTol(JAVA_DOUBLE, ADDRESS),
         NonlinearOptimizerParams_getAbsoluteErrorTol(JAVA_DOUBLE, ADDRESS),

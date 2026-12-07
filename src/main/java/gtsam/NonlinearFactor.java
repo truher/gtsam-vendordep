@@ -15,7 +15,7 @@ import org.team100.foreign.Lib;
  * its own lifecycle, passes null to the parent ForeignObject deleter.
  */
 public class NonlinearFactor extends Factor {
-    public enum FF {
+    private enum FF {
         NonlinearFactor_error(JAVA_DOUBLE, ADDRESS, ADDRESS),
         NonlinearFactor_linearize(ADDRESS, ADDRESS, ADDRESS),
         NonlinearFactor_print(null, ADDRESS),

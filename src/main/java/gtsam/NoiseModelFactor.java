@@ -11,7 +11,7 @@ import org.team100.foreign.Lib;
 
 public class NoiseModelFactor extends NonlinearFactor {
 
-    public enum FF {
+    private enum FF {
         NoiseModelFactor_weight(JAVA_DOUBLE, ADDRESS, ADDRESS);
 
         private final MethodHandle h;

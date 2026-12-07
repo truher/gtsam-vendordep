@@ -16,7 +16,7 @@ import org.team100.foreign.Lib;
  */
 public class Unit3 extends ForeignObject
         implements Manifold<Unit3, Vector2> {
-    public enum FF {
+    private enum FF {
         Unit3(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Unit3Point3(ADDRESS, ADDRESS),
         Unit3_delete(null, ADDRESS),

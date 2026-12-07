@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
 
 public class Vector2 extends ForeignObject
         implements VectorType<Vector2>, Manifold<Vector2, Vector2> {
-    public enum FF {
+    private enum FF {
         Vector2(ADDRESS),
         Vector2_delete(null, ADDRESS),
         Vector2_at(JAVA_DOUBLE, ADDRESS, JAVA_INT),

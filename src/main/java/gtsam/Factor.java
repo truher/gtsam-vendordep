@@ -10,7 +10,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Factor extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Factor_keys(ADDRESS, ADDRESS);
 
         private final MethodHandle h;

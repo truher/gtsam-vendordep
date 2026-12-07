@@ -10,7 +10,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class VectorValues extends ForeignObject {
-    public enum FF {
+    private enum FF {
         VectorValues_delete(null, ADDRESS);
 
         private final MethodHandle h;

@@ -18,7 +18,7 @@ import gtsam.shared_ptr;
  * null.
  */
 public class Unit extends Isotropic {
-    public enum FF {
+    private enum FF {
         noiseModel_Unit_Create(ADDRESS, JAVA_INT),
         noiseModel_Unit_CreateVector(ADDRESS, ADDRESS),
         noiseModel_Unit_CreateMatrix(ADDRESS, ADDRESS);

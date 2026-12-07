@@ -10,7 +10,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class GaussianFactorGraph extends ForeignObject {
-    public enum FF {
+    private enum FF {
         GaussianFactorGraph_optimize(ADDRESS, ADDRESS);
 
         private final MethodHandle h;

@@ -21,7 +21,7 @@ import org.team100.foreign.Lib;
  * @param <T> camera calibration type
  */
 public class GenericProjectionFactor<T> extends NonlinearFactor {
-    public enum FF {
+    private enum FF {
         GenericProjectionFactorCal3DS2(
                 ADDRESS, ADDRESS, ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS, JAVA_BOOLEAN, JAVA_BOOLEAN),
         GenericProjectionFactorCal3DS2_evaluateError(

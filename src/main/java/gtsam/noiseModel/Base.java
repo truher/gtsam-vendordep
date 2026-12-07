@@ -17,7 +17,7 @@ import gtsam.Vector;
 
 public abstract class Base extends ForeignObject {
 
-    public enum FF {
+    private enum FF {
         noiseModel_Base_isUnit(JAVA_BOOLEAN, ADDRESS),
         noiseModel_Base_dim(JAVA_INT, ADDRESS),
         noiseModel_Base_squaredMahalanobisDistance(JAVA_DOUBLE, ADDRESS, ADDRESS),

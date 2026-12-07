@@ -10,8 +10,8 @@ import java.lang.invoke.MethodHandle;
 import org.team100.foreign.Lib;
 
 public class PlanarProjectionFactor2 extends NonlinearFactor {
-    public enum FF {
-        PlanarProjectionFactor2(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS),
+    private enum FF {
+        PlanarProjectionFactor2(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         PlanarProjectionFactor2_evaluateError(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);
 
         private final MethodHandle h;

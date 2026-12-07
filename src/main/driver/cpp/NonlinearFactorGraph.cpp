@@ -1,11 +1,13 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/geometry/Pose2.h>
 #include <gtsam/linear/GaussianFactorGraph.h>
 #include <gtsam/nonlinear/CustomFactor.h>
 #include <gtsam/nonlinear/NonlinearFactorGraph.h>
 #include <gtsam/nonlinear/PriorFactor.h>
 #include <gtsam/slam/PlanarProjectionFactor.h>
+
+#include <cmath>
 
 extern "C" {
 gtsam::NonlinearFactorGraph* NonlinearFactorGraph() {
@@ -63,8 +65,8 @@ std::shared_ptr<gtsam::NonlinearFactor>* NonlinearFactorGraph_at(
         // "at" may return nullptr, which is ok.
         // "at" may throw, so catch and return nullptr anyway.
         return new std::shared_ptr<gtsam::NonlinearFactor>(g->at(i));
-    } catch (const std::out_of_range& e) {
-        std::cout << "caught out_of_range: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return new std::shared_ptr<gtsam::NonlinearFactor>(nullptr);
     }
 }

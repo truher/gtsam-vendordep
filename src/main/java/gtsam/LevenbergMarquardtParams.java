@@ -12,7 +12,7 @@ import java.util.TreeMap;
 import org.team100.foreign.Lib;
 
 public class LevenbergMarquardtParams extends NonlinearOptimizerParams {
-    public enum FF {
+    private enum FF {
         LevenbergMarquardtParams(ADDRESS),
         LevenbergMarquardtParams_delete(null, ADDRESS),
         LevenbergMarquardtParams_SetLegacyDefaults(null, ADDRESS),

@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public abstract class NonlinearOptimizer extends ForeignObject {
-    public enum FF {
+    private enum FF {
         NonlinearOptimizer_optimize(ADDRESS, ADDRESS),
         NonlinearOptimizer_error(JAVA_DOUBLE, ADDRESS),
         NonlinearOptimizer_iterations(JAVA_LONG, ADDRESS);

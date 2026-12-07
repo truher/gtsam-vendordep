@@ -11,7 +11,7 @@ import org.team100.foreign.Lib;
 
 public class PinholeCamera<T> extends ForeignObject {
 
-    public enum FF {
+    private enum FF {
         PinholeCameraCal3DS2(ADDRESS, ADDRESS, ADDRESS),
         PinholeCameraCal3DS2_delete(null, ADDRESS),
         PinholeCameraCal3DS2_project(ADDRESS, ADDRESS, ADDRESS);

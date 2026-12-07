@@ -13,7 +13,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class BatchFixedLagSmoother extends ForeignObject {
-    public enum FF {
+    private enum FF {
         BatchFixedLagSmoother(ADDRESS, JAVA_DOUBLE),
         BatchFixedLagSmoother2(ADDRESS, JAVA_DOUBLE, ADDRESS, JAVA_BOOLEAN),
         BatchFixedLagSmoother_delete(null, ADDRESS),

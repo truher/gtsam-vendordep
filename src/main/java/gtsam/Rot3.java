@@ -25,7 +25,7 @@ public class Rot3 extends ForeignObject implements LieGroup<Rot3, Vector3> {
     private static final VarHandle AxisAngle_second = AxisAngle
             .varHandle(MemoryLayout.PathElement.groupElement("second"));
 
-    public enum FF {
+    private enum FF {
         Rot3Point3(ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         Rot3(ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,

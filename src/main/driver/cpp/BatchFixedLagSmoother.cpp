@@ -1,8 +1,11 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
+#include <gtsam/geometry/Point2.h>
 #include <gtsam/nonlinear/BatchFixedLagSmoother.h>
 #include <gtsam/nonlinear/NonlinearFactorGraph.h>
 #include <gtsam/nonlinear/Values.h>
+
+#include <cmath>
 
 extern "C" {
 gtsam::BatchFixedLagSmoother* BatchFixedLagSmoother(double lag) {
@@ -26,9 +29,8 @@ gtsam::FixedLagSmoother::Result* BatchFixedLagSmoother_update(  //
     try {
         return new gtsam::FixedLagSmoother::Result(
             p->update(*newFactors, *newTheta, *timestamps));
-    } catch (const gtsam::IndeterminateSystemException e) {
-        std::cout << "caught IndeterminateSystemException: " << e.what()
-                  << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -42,9 +44,8 @@ gtsam::FixedLagSmoother::Result* BatchFixedLagSmoother_updateFactorIndices(  //
     try {
         return new gtsam::FixedLagSmoother::Result(
             p->update(*newFactors, *newTheta, *timestamps, *indices));
-    } catch (const gtsam::IndeterminateSystemException e) {
-        std::cout << "caught IndeterminateSystemException: " << e.what()
-                  << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }

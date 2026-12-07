@@ -1,10 +1,12 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/geometry/Cal3DS2.h>
 #include <gtsam/geometry/Pose2.h>
 #include <gtsam/geometry/Pose3.h>
 #include <gtsam/linear/NoiseModel.h>
 #include <gtsam/nonlinear/PriorFactor.h>
+
+#include <cmath>
 
 /**
  * prior is copied, ok to delete
@@ -19,16 +21,16 @@ std::shared_ptr<gtsam::PriorFactor<double>>* PriorFactorDouble(  //
         new gtsam::PriorFactor<double>(key, prior, *model));
 }
 std::shared_ptr<gtsam::PriorFactor<gtsam::Point2>>* PriorFactorPoint2(  //
-    const gtsam::Key key,                                             //
-    const gtsam::Point2* prior,                                        //
-    const gtsam::SharedNoiseModel* model) {                           //
+    const gtsam::Key key,                                               //
+    const gtsam::Point2* prior,                                         //
+    const gtsam::SharedNoiseModel* model) {                             //
     return new std::shared_ptr<gtsam::PriorFactor<gtsam::Point2>>(
         new gtsam::PriorFactor<gtsam::Point2>(key, *prior, *model));
 }
 std::shared_ptr<gtsam::PriorFactor<gtsam::Point3>>* PriorFactorPoint3(  //
-    const gtsam::Key key,                                             //
-    const gtsam::Point3* prior,                                        //
-    const gtsam::SharedNoiseModel* model) {                           //
+    const gtsam::Key key,                                               //
+    const gtsam::Point3* prior,                                         //
+    const gtsam::SharedNoiseModel* model) {                             //
     return new std::shared_ptr<gtsam::PriorFactor<gtsam::Point3>>(
         new gtsam::PriorFactor<gtsam::Point3>(key, *prior, *model));
 }
@@ -47,9 +49,9 @@ std::shared_ptr<gtsam::PriorFactor<gtsam::Pose3>>* PriorFactorPose3(  //
         new gtsam::PriorFactor<gtsam::Pose3>(key, *prior, *model));
 }
 std::shared_ptr<gtsam::PriorFactor<gtsam::Vector>>* PriorFactorVector(  //
-    const gtsam::Key key,                                                 //
-    const gtsam::Vector* prior,                                          //
-    const gtsam::SharedNoiseModel* model) {                               //
+    const gtsam::Key key,                                               //
+    const gtsam::Vector* prior,                                         //
+    const gtsam::SharedNoiseModel* model) {                             //
     return new std::shared_ptr<gtsam::PriorFactor<gtsam::Vector>>(
         new gtsam::PriorFactor<gtsam::Vector>(key, *prior, *model));
 }

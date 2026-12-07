@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class IncrementalFixedLagSmoother extends ForeignObject {
-    public enum FF {
+    private enum FF {
         IncrementalFixedLagSmoother_delete(null, ADDRESS),
         IncrementalFixedLagSmoother(ADDRESS, JAVA_DOUBLE, ADDRESS),
         IncrementalFixedLagSmoother_update(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS),

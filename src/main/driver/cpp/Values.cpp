@@ -1,9 +1,11 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/geometry/Cal3DS2.h>
 #include <gtsam/geometry/Pose2.h>
 #include <gtsam/geometry/Pose3.h>
 #include <gtsam/nonlinear/Values.h>
+
+#include <cmath>
 
 extern "C" {
 gtsam::Values* Values() {
@@ -23,8 +25,8 @@ bool Values_insertValues(gtsam::Values* v, const gtsam::Values* u) {
     try {
         v->insert(*u);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -35,8 +37,8 @@ bool Values_insertCal3DS2(gtsam::Values* v,             //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -46,8 +48,8 @@ bool Values_insertDouble(gtsam::Values* v,    //
     try {
         v->insert(j, val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -57,8 +59,8 @@ bool Values_insertPoint2(gtsam::Values* v,            //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -68,8 +70,8 @@ bool Values_insertPoint3(gtsam::Values* v,            //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -79,8 +81,8 @@ bool Values_insertPose2(gtsam::Values* v,           //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -90,8 +92,8 @@ bool Values_insertPose3(gtsam::Values* v,           //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -101,8 +103,8 @@ bool Values_insertRot2(gtsam::Values* v,          //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -112,8 +114,8 @@ bool Values_insertRot3(gtsam::Values* v,          //
     try {
         v->insert(j, *val);
         return true;
-    } catch (const gtsam::ValuesKeyAlreadyExists e) {
-        std::cout << "caught ValuesKeyAlreadyExists: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return false;
     }
 }
@@ -129,11 +131,8 @@ const gtsam::Vector1* Values_atDouble(const gtsam::Values* v,  //
     // and so we can delete the object when finshed.
     try {
         return new gtsam::Vector1(v->at<double>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -141,11 +140,8 @@ gtsam::Point2* Values_atPoint2(const gtsam::Values* v,  //
                                const gtsam::Key j) {    //
     try {
         return new gtsam::Point2(v->at<gtsam::Point2>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -153,11 +149,8 @@ gtsam::Point3* Values_atPoint3(const gtsam::Values* v,  //
                                const gtsam::Key j) {    //
     try {
         return new gtsam::Point3(v->at<gtsam::Point3>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -165,11 +158,8 @@ gtsam::Pose2* Values_atPose2(const gtsam::Values* v,  //
                              const gtsam::Key j) {    //
     try {
         return new gtsam::Pose2(v->at<gtsam::Pose2>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -177,11 +167,8 @@ gtsam::Pose3* Values_atPose3(const gtsam::Values* v,  //
                              const gtsam::Key j) {    //
     try {
         return new gtsam::Pose3(v->at<gtsam::Pose3>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -189,11 +176,8 @@ gtsam::Cal3DS2* Values_atCal3DS2(const gtsam::Values* v,  //
                                  const gtsam::Key j) {    //
     try {
         return new gtsam::Cal3DS2(v->at<gtsam::Cal3DS2>(j));
-    } catch (const gtsam::ValuesKeyDoesNotExist e) {
-        std::cout << "caught ValuesKeyDoesNotExist: " << e.what() << std::endl;
-        return nullptr;
-    } catch (const gtsam::ValuesIncorrectType e) {
-        std::cout << "caught ValuesIncorrectType: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }

@@ -12,7 +12,7 @@ import org.team100.foreign.Lib;
 import gtsam.noiseModel.Gaussian;
 
 public class Testable {
-    public enum FF {
+    private enum FF {
         Testable_assert_equal_Cal3DS2(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),
         Testable_assert_equal_Double(JAVA_BOOLEAN, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Testable_assert_equal_Gaussian(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),

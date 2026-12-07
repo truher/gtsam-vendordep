@@ -18,7 +18,7 @@ import org.team100.foreign.Lib;
  * This does not own the pointer; never deleted.
  */
 public class JacobianVector extends ForeignObject {
-    public enum FF {
+    private enum FF {
         JacobianVector_insert(null, ADDRESS, JAVA_INT, ADDRESS),
         JacobianVector_insertMatrix3(null, ADDRESS, JAVA_INT, ADDRESS);
 

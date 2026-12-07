@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class L2WithDeadZone extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_L2WithDeadZone_Create(ADDRESS, JAVA_DOUBLE);
 
         private final MethodHandle h;

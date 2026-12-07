@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Pose3 extends ForeignObject implements LieGroup<Pose3, Vector6> {
-    public enum FF {
+    private enum FF {
         Pose3(ADDRESS, ADDRESS, ADDRESS),
         Pose3_delete(null, ADDRESS),
         Pose3_Pose2(ADDRESS, ADDRESS),

@@ -12,7 +12,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class GaussNewtonParams extends ForeignObject {
-    public enum FF {
+    private enum FF {
         GaussNewtonParams(ADDRESS),
         GaussNewtonParams_delete(null, ADDRESS),
         GaussNewtonParams_relativeErrorTol(null, ADDRESS, JAVA_DOUBLE),

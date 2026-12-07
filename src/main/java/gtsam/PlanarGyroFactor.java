@@ -55,7 +55,7 @@ import org.team100.foreign.Lib;
  */
 public class PlanarGyroFactor extends NonlinearFactor {
     public static class PlanarGyroParams extends ForeignObject {
-        public enum FF {
+        private enum FF {
             PlanarGyroParams(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE),
             PlanarGyroParams_arwSigma(JAVA_DOUBLE, ADDRESS, JAVA_DOUBLE);
 
@@ -90,7 +90,7 @@ public class PlanarGyroFactor extends NonlinearFactor {
     }
 
     public static class PlanarGyroBiasFactor extends NonlinearFactor {
-        public enum FF {
+        private enum FF {
             PlanarGyroBiasFactor(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS);
 
             private final MethodHandle h;
@@ -118,7 +118,7 @@ public class PlanarGyroFactor extends NonlinearFactor {
         }
     }
 
-    public enum FF {
+    private enum FF {
         PlanarGyroFactor_FromRotation(
                 ADDRESS, JAVA_LONG, JAVA_LONG, JAVA_LONG, ADDRESS, ADDRESS, JAVA_DOUBLE),
         PlanarGyroFactor_FromRate(

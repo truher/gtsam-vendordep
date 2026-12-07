@@ -1,6 +1,8 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
+#include <gtsam/base/types.h>
 #include <gtsam/nonlinear/FixedLagSmoother.h>
+
+#include <cmath>
 
 extern "C" {
 void Result_delete(gtsam::FixedLagSmoother::Result* p) {
@@ -31,7 +33,7 @@ void KeyTimestampMap_print(const gtsam::FixedLagSmoother::KeyTimestampMap* p) {
     for (const gtsam::FixedLagSmoother::KeyTimestampMap::value_type&
              key_timestamp : *p) {
         std::cout << "Key: " << key_timestamp.first
-             << "  Time: " << key_timestamp.second << std::endl;
+                  << "  Time: " << key_timestamp.second << std::endl;
     }
 }
 }

@@ -15,7 +15,7 @@ import gtsam.Vector;
 import gtsam.shared_ptr;
 
 public class Gaussian extends Base {
-    public enum FF {
+    private enum FF {
         noiseModel_Gaussian_SqrtInformation(ADDRESS, ADDRESS, JAVA_BOOLEAN),
         noiseModel_Gaussian_Covariance(ADDRESS, ADDRESS, JAVA_BOOLEAN),
         noiseModel_Gaussian_Information(ADDRESS, ADDRESS, JAVA_BOOLEAN),

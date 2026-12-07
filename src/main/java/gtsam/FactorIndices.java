@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
 
 public class FactorIndices extends ForeignObject {
 
-    public enum FF {
+    private enum FF {
         FactorIndices(ADDRESS),
         FactorIndices_delete(null, ADDRESS),
         FactorIndices_add(null, ADDRESS, JAVA_LONG),

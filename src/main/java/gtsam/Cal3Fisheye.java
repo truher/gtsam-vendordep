@@ -13,7 +13,7 @@ import org.team100.foreign.Lib;
  * Camera calibration, using Kannala-Brandt model.
  */
 public class Cal3Fisheye extends Cal3 {
-    public enum FF {
+    private enum FF {
         Cal3Fisheye(ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,

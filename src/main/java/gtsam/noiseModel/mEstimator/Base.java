@@ -11,7 +11,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public class Base extends ForeignObject {
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Base_weight(JAVA_DOUBLE, ADDRESS, JAVA_DOUBLE),
         noiseModel_mEstimator_Base_loss(JAVA_DOUBLE, ADDRESS, JAVA_DOUBLE);
 

@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class Welsch extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_Welsch_Create(ADDRESS, JAVA_DOUBLE);
 
         private final MethodHandle h;

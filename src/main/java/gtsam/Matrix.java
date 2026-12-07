@@ -16,7 +16,7 @@ import org.team100.foreign.Lib;
  * Dynamically-dimensioned Matrix, corresponds to Eigen::MatrixXd.
  */
 public class Matrix extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Matrix(ADDRESS),
         Matrix_identity1(ADDRESS),
         Matrix_identity2(ADDRESS),

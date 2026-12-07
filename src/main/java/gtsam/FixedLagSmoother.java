@@ -24,7 +24,7 @@ public class FixedLagSmoother {
      * }
      */
     public static class Result extends ForeignObject {
-        public enum FF {
+        private enum FF {
             Result_delete(null, ADDRESS),
             Result_getIterations(JAVA_LONG, ADDRESS),
             Result_getError(JAVA_DOUBLE, ADDRESS);
@@ -60,7 +60,7 @@ public class FixedLagSmoother {
      * }
      */
     public static class KeyTimestampMap extends ForeignObject {
-        public enum FF {
+        private enum FF {
             KeyTimestampMap(ADDRESS),
             KeyTimestampMap_delete(null, ADDRESS),
             KeyTimestampMap_put(null, ADDRESS, JAVA_LONG, JAVA_DOUBLE),

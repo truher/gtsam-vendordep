@@ -29,7 +29,7 @@ The Java bindings are sugared a little via the enum pattern, using
 the return type and argument types, just to make the whole thing more terse:
 
 ```
-public enum FF {
+private enum FF {
     Rot2(ADDRESS, JAVA_DOUBLE),
     Rot2_delete(null, ADDRESS);
     ...

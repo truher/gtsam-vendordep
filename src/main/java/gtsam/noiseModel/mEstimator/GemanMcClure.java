@@ -13,7 +13,7 @@ import gtsam.shared_ptr;
 
 public class GemanMcClure extends Base {
 
-    public enum FF {
+    private enum FF {
         noiseModel_mEstimator_GemanMcClure_Create(ADDRESS, JAVA_DOUBLE),
         noiseModel_mEstimator_GemanMcClure_CreateScalar(ADDRESS, JAVA_DOUBLE);
 

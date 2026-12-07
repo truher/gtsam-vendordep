@@ -21,7 +21,7 @@ nativeUtils {
             headerClassifier = "headers"
             sourceClassifier = "sources"
             ext = "zip"
-            version = "2027-4.3-7"
+            version = "2027-4.3-8"
             targetPlatforms = [
                 "linuxarm64",
                 "linuxsystemcore",

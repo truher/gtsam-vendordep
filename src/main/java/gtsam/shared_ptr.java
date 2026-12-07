@@ -19,7 +19,7 @@ import org.team100.foreign.Lib;
  * The underlying pointer must not be deleted (since it is shared).
  */
 public class shared_ptr<T> extends ForeignObject {
-    public enum FF {
+    private enum FF {
         shared_ptr_get(ADDRESS, ADDRESS),
         shared_ptr_delete(null, ADDRESS);
 

@@ -13,7 +13,7 @@ import gtsam.Vector;
 import gtsam.shared_ptr;
 
 public class Robust extends Base {
-    public enum FF {
+    private enum FF {
         noiseModel_Robust_Create(ADDRESS, ADDRESS, ADDRESS),
         noiseModel_Robust_sigmas(ADDRESS, ADDRESS),
         noiseModel_Robust_whiten(ADDRESS, ADDRESS, ADDRESS),

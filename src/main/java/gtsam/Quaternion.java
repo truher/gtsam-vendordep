@@ -12,7 +12,7 @@ import org.team100.foreign.Lib;
 
 /** this is really an Eigen type. */
 public class Quaternion extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Quaternion(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Quaternion_delete(null, ADDRESS),
         Quaternion_w(JAVA_DOUBLE, ADDRESS),

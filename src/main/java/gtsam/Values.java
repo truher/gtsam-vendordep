@@ -20,7 +20,7 @@ import org.team100.foreign.Lib;
  * insertion.
  */
 public class Values extends ForeignObject {
-    public enum FF {
+    private enum FF {
         Values(ADDRESS),
         Values_delete(null, ADDRESS),
         Values_insertValues(JAVA_BOOLEAN, ADDRESS, ADDRESS),

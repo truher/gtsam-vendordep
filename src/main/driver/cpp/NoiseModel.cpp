@@ -116,8 +116,8 @@ std::shared_ptr<gtsam::noiseModel::Diagonal>* noiseModel_Diagonal_SigmasVector(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Sigmas(*v, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -126,8 +126,8 @@ std::shared_ptr<gtsam::noiseModel::Diagonal>* noiseModel_Diagonal_SigmasVector1(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Sigmas(*v, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -136,8 +136,8 @@ std::shared_ptr<gtsam::noiseModel::Diagonal>* noiseModel_Diagonal_SigmasVector2(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Sigmas(*v, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -146,8 +146,8 @@ std::shared_ptr<gtsam::noiseModel::Diagonal>* noiseModel_Diagonal_SigmasVector3(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Sigmas(*v, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -157,8 +157,8 @@ noiseModel_Diagonal_VariancesVector3(const gtsam::Vector3* variances,
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Variances(*variances, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -168,8 +168,8 @@ noiseModel_Diagonal_PrecisionsVector3(const gtsam::Vector3* precisions,
     try {
         return new std::shared_ptr<gtsam::noiseModel::Diagonal>(
             gtsam::noiseModel::Diagonal::Precisions(*precisions, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -189,8 +189,8 @@ std::shared_ptr<gtsam::noiseModel::Isotropic>* noiseModel_Isotropic_Sigma(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Isotropic>(
             gtsam::noiseModel::Isotropic::Sigma(dim, sigma, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -199,8 +199,8 @@ std::shared_ptr<gtsam::noiseModel::Isotropic>* noiseModel_Isotropic_Variance(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Isotropic>(
             gtsam::noiseModel::Isotropic::Variance(dim, variance, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }
@@ -209,8 +209,8 @@ std::shared_ptr<gtsam::noiseModel::Isotropic>* noiseModel_Isotropic_Precision(
     try {
         return new std::shared_ptr<gtsam::noiseModel::Isotropic>(
             gtsam::noiseModel::Isotropic::Precision(dim, precision, smart));
-    } catch (const std::invalid_argument& e) {
-        std::cout << "caught err: " << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;
     }
 }

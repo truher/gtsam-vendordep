@@ -10,7 +10,7 @@ import org.team100.foreign.ForeignObject;
 import org.team100.foreign.Lib;
 
 public abstract class FactorGraph extends ForeignObject {
-    public enum FF {
+    private enum FF {
         FactorGraph_add_factorsNonlinearFactorGraph(ADDRESS, ADDRESS, ADDRESS);
 
         private final MethodHandle h;

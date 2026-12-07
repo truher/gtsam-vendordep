@@ -12,7 +12,7 @@ import org.team100.foreign.Lib;
 import org.team100.foreign.Pairs;
 
 public class GaussianFactor extends Factor {
-    public enum FF {
+    private enum FF {
         GaussianFactor_jacobian(Pairs.PtrPair, ADDRESS);
 
         private final MethodHandle h;
