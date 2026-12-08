@@ -18,6 +18,15 @@ gtsam::Values* Values() {
 void Values_delete(gtsam::Values* p) {
     delete p;
 }
+bool Values_erase(gtsam::Values* v, const gtsam::Key j) {
+    try {
+        v->erase(j);
+        return true;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return false;
+    }
+}
 void Values_print(gtsam::Values* v) {
     v->print();
 }

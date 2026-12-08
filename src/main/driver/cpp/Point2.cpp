@@ -1,8 +1,13 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
 #include <gtsam/base/VectorSpace.h>
 #include <gtsam/geometry/Point2.h>
 
+#include <cmath>
+
+/**
+ * Point2 is actually Vector2, and things like x() are implemented in
+ * Eigen::DenseCoeffsBase.
+ */
 extern "C" {
 gtsam::Point2* Point2(double x, double y) {
     return new gtsam::Point2(x, y);

@@ -12,18 +12,19 @@ import org.team100.foreign.Lib;
 
 /**
  * A projection factor using pixel measurements and fixed landmarks, fixed
- * calibration, and variable pose.
+ * calibration, fixed camera offset, and variable pose.
  * 
- * The purpose of this factor is to determine the "body transform," or what we
- * usually call "camera offset," using a tag in a known position relative to the
- * robot center.
+ * This factor can be used to measure the body offset, using a tag in a known
+ * position relative to the robot center.
+ * 
+ * This factor can also be used for 3d localization.
  * 
  * @param <T> camera calibration type
  */
 public class GenericProjectionFactor3<T> extends NonlinearFactor {
     private enum FF {
         GenericProjectionFactor3Cal3DS2(
-                ADDRESS, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_BOOLEAN),
+                ADDRESS, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_BOOLEAN),
         GenericProjectionFactor3Cal3DS2_evaluateError(
                 ADDRESS, ADDRESS, ADDRESS, ADDRESS);
 
@@ -46,17 +47,18 @@ public class GenericProjectionFactor3<T> extends NonlinearFactor {
             Key poseKey,
             Point3 landmark,
             Point2 measured,
+            Pose3 bTc,
             shared_ptr<Cal3DS2> K,
             shared_ptr<? extends gtsam.noiseModel.Base> model,
             boolean verboseCheirality) {
         return new shared_ptr<>(
                 (MemorySegment) FF.GenericProjectionFactor3Cal3DS2.invoke(
-                        poseKey.j, landmark.ptr, measured.ptr, K.ptr, model.ptr, verboseCheirality),
+                        poseKey.j, landmark.ptr, measured.ptr, bTc.ptr, K.ptr, model.ptr, verboseCheirality),
                 GenericProjectionFactor3::new);
     }
 
-    public Vector2 evaluateError(Pose3 pose3, Matrix Dpose) {
+    public Vector2 evaluateError(Pose3 wTb, Matrix HwTb) {
         return new Vector2((MemorySegment) FF.GenericProjectionFactor3Cal3DS2_evaluateError.invoke(
-                ptr, pose3.ptr, Dpose.ptr));
+                ptr, wTb.ptr, HwTb.ptr));
     }
 }

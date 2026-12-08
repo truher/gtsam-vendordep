@@ -23,6 +23,7 @@ public class Values extends ForeignObject {
     private enum FF {
         Values(ADDRESS),
         Values_delete(null, ADDRESS),
+        Values_erase(JAVA_BOOLEAN, ADDRESS, JAVA_LONG),
         Values_insertValues(JAVA_BOOLEAN, ADDRESS, ADDRESS),
         Values_insertDouble(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, JAVA_DOUBLE),
         Values_insertPoint2(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
@@ -113,6 +114,15 @@ public class Values extends ForeignObject {
      */
     public static Values owned(MemorySegment p) {
         return new Values(p, FF.Values_delete.h);
+    }
+
+    /** Returns false if the key is not present. */
+    public boolean erase(Key j) {
+        MemorySegment p = (MemorySegment) FF.Values_erase.invoke(ptr, j.j);
+        if (p.equals(MemorySegment.NULL)) {
+            return false;
+        }
+        return true;
     }
 
     public void print(String label) {

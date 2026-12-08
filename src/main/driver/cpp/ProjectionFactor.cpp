@@ -60,17 +60,19 @@ std::shared_ptr<gtsam::GenericProjectionFactor3<gtsam::Cal3DS2>>*
 GenericProjectionFactor3Cal3DS2(const gtsam::Key poseKey,                  //
                                 const gtsam::Point3* landmark,             //
                                 const gtsam::Point2* measured,             //
+                                const gtsam::Pose3* bTc,                   //
                                 const std::shared_ptr<gtsam::Cal3DS2>* K,  //
                                 const gtsam::SharedNoiseModel* model,      //
                                 const bool verboseCheirality) {
     return new std::shared_ptr<gtsam::GenericProjectionFactor3<gtsam::Cal3DS2>>(
         new gtsam::GenericProjectionFactor3<gtsam::Cal3DS2>(
-            poseKey, *landmark, *measured, *K, *model, verboseCheirality));
+            poseKey, *landmark, *measured, *bTc, *K, *model,
+            verboseCheirality));
 }
 gtsam::Vector2* GenericProjectionFactor3Cal3DS2_evaluateError(
     gtsam::GenericProjectionFactor3<gtsam::Cal3DS2>* p,  //
-    const gtsam::Pose3* pose3,                           //
-    gtsam::Matrix* Dpose) {
-    return new gtsam::Vector2(p->evaluateError(*pose3, Dpose));
+    const gtsam::Pose3* wTb,                             //
+    gtsam::Matrix* HwTb) {
+    return new gtsam::Vector2(p->evaluateError(*wTb, HwTb));
 }
 }

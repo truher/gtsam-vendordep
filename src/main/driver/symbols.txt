@@ -670,6 +670,7 @@ Values_atPose2
 Values_atPose3
 Values_clear
 Values_delete
+Values_erase
 Values_exists
 Values_insertCal3DS2
 Values_insertDouble
