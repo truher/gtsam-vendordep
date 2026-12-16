@@ -20,13 +20,9 @@ import org.team100.foreign.Lib;
  * So use the flag as shown here:
  * 
  * {@snippet :
- * cmake -S . -B build -DGTSAM_THROW_CHEIRALITY_EXCEPTION=ON -DGTSAM_BUILD_UNSTABLE=OFF
+ * cmake -S . -B build -DGTSAM_THROW_CHEIRALITY_EXCEPTION=ON
  * cmake --build build --target check
  * }
- * 
- * The flag about "unstable" is not necessary but we don't use any unstable
- * parts
- * anyway.
  */
 public class PlanarProjectionFactor1 extends NonlinearFactor {
     private enum FF {
