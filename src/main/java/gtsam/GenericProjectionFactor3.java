@@ -43,6 +43,15 @@ public class GenericProjectionFactor3<T> extends NonlinearFactor {
         super(p);
     }
 
+    /**
+     * @param poseKey           Key of body Pose3 in world coordinates.
+     * @param landmark          World landmark
+     * @param measured          Normalized camera pixels (f = 1, c = 0)
+     * @param bTc               Body-to-camera offset
+     * @param K                 Calibration model
+     * @param model             Two-dimensional uncertainty in measurement
+     * @param verboseCheirality Print if CheiralityException
+     */
     public static shared_ptr<GenericProjectionFactor3<Cal3DS2>> GenericProjectionFactor3Cal3DS2(
             Key poseKey,
             Point3 landmark,
@@ -51,6 +60,8 @@ public class GenericProjectionFactor3<T> extends NonlinearFactor {
             shared_ptr<Cal3DS2> K,
             shared_ptr<? extends gtsam.noiseModel.Base> model,
             boolean verboseCheirality) {
+        if (model.get().dim() != 2)
+            throw new IllegalArgumentException();
         return new shared_ptr<>(
                 (MemorySegment) FF.GenericProjectionFactor3Cal3DS2.invoke(
                         poseKey.j, landmark.ptr, measured.ptr, bTc.ptr, K.ptr, model.ptr, verboseCheirality),

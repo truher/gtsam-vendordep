@@ -17,8 +17,8 @@ import org.team100.foreign.Lib;
  * 
  * The purpose of this factor is camera calibration: you use a target with
  * many landmarks (tags), and allow the relative pose of target and camera
- * to vary (i.e. the "chessboard dance").  Each camera frame uses a different
- * pose variable.  All frames use the same calibration variable.
+ * to vary (i.e. the "chessboard dance"). Each camera frame uses a different
+ * pose variable. All frames use the same calibration variable.
  * 
  * @param <T> camera calibration type
  */
@@ -44,6 +44,14 @@ public class GenericProjectionFactor2<T> extends NonlinearFactor {
         super(p);
     }
 
+    /**
+     * @param poseKey           Key of body Pose3 in world coordinates
+     * @param calibKey          Key of calibration
+     * @param landmark          World landmark
+     * @param measured          Normalized camera pixels (f = 1, c = 0)
+     * @param model             two-dimensional uncertainty in measurement
+     * @param verboseCheirality Print if CheiralityException
+     */
     public static shared_ptr<GenericProjectionFactor2<Cal3DS2>> GenericProjectionFactor2Cal3DS2(
             Key poseKey,
             Key calibKey,
@@ -51,6 +59,8 @@ public class GenericProjectionFactor2<T> extends NonlinearFactor {
             Point2 measured,
             shared_ptr<? extends gtsam.noiseModel.Base> model,
             boolean verboseCheirality) {
+        if (model.get().dim() != 2)
+            throw new IllegalArgumentException();
         return new shared_ptr<>(
                 (MemorySegment) FF.GenericProjectionFactor2Cal3DS2.invoke(
                         poseKey.j, calibKey.j, landmark.ptr, measured.ptr, model.ptr, verboseCheirality),
