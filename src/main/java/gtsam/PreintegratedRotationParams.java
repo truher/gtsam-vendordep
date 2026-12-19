@@ -36,10 +36,12 @@ public class PreintegratedRotationParams extends ForeignObject {
         super(p, null);
     }
 
+    /** For testing only, uses unit covariance (which is enormous). */
     public static shared_ptr<PreintegratedRotationParams> newPreintegratedRotationParams() {
         return newPreintegratedRotationParams(Matrix3.identity());
     }
 
+    /** For testing only, has no body offset. */
     public static shared_ptr<PreintegratedRotationParams> newPreintegratedRotationParams(
             Matrix3 gyroscope_covariance) {
         return newPreintegratedRotationParams(gyroscope_covariance, Optional.empty(), Optional.empty());
