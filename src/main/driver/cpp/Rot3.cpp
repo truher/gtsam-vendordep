@@ -48,7 +48,7 @@ gtsam::Rot3* Rot3_YprH(double y, double p, double r,  //
                        gtsam::Matrix* H1,             //
                        gtsam::Matrix* H2,             //
                        gtsam::Matrix* H3) {           //
-    return new gtsam::Rot3(gtsam::Rot3::Ypr(y, p, r, *H1, *H2, *H3));
+    return new gtsam::Rot3(gtsam::Rot3::Ypr(y, p, r, H1, H2, H3));
 }
 gtsam::Rot3* Rot3_Rodrigues(double wx, double wy, double wz) {
     return new gtsam::Rot3(gtsam::Rot3::Rodrigues(wx, wy, wz));
@@ -73,7 +73,7 @@ gtsam::Rot3* Rot3_composeH(const gtsam::Rot3* a,  //
                            const gtsam::Rot3* b,  //
                            gtsam::Matrix* H1,     //
                            gtsam::Matrix* H2) {   //
-    return new gtsam::Rot3(a->compose(*b, *H1, *H2));
+    return new gtsam::Rot3(a->compose(*b, H1, H2));
 }
 gtsam::Rot3* Rot3_between(const gtsam::Rot3* r, const gtsam::Rot3* g) {
     return new gtsam::Rot3(r->between(*g));
@@ -82,13 +82,13 @@ gtsam::Rot3* Rot3_betweenH(const gtsam::Rot3* r,  //
                            const gtsam::Rot3* g,  //
                            gtsam::Matrix* H1,     //
                            gtsam::Matrix* H2) {   //
-    return new gtsam::Rot3(r->between(*g, *H1, *H2));
+    return new gtsam::Rot3(r->between(*g, H1, H2));
 }
 gtsam::Rot3* Rot3_inverse(const gtsam::Rot3* r) {
     return new gtsam::Rot3(r->inverse());
 }
 gtsam::Rot3* Rot3_inverseH(const gtsam::Rot3* p, gtsam::Matrix* H) {
-    return new gtsam::Rot3(p->inverse(*H));
+    return new gtsam::Rot3(p->inverse(H));
 }
 gtsam::Matrix* Rot3_AdjointMap(const gtsam::Rot3* r) {
     return new gtsam::Matrix(r->AdjointMap());
@@ -104,7 +104,7 @@ gtsam::Vector3* Rot3_localCoordinatesH(const gtsam::Rot3* r,  //
                                        const gtsam::Rot3* g,  //
                                        gtsam::Matrix* H1,     //
                                        gtsam::Matrix* H2) {   //
-    return new gtsam::Vector3(r->localCoordinates(*g, *H1, *H2));
+    return new gtsam::Vector3(r->localCoordinates(*g, H1, H2));
 }
 gtsam::Rot3* Rot3_retract(const gtsam::Rot3* r, const gtsam::Vector3* v) {
     return new gtsam::Rot3(r->retract(*v));
@@ -113,7 +113,7 @@ gtsam::Rot3* Rot3_retractH(const gtsam::Rot3* r,     //
                            const gtsam::Vector3* v,  //
                            gtsam::Matrix* H1,        //
                            gtsam::Matrix* H2) {      //
-    return new gtsam::Rot3(r->retract(*v, *H1, *H2));
+    return new gtsam::Rot3(r->retract(*v, H1, H2));
 }
 gtsam::Vector3* Rot3_logmap(const gtsam::Rot3* r, const gtsam::Rot3* g) {
     return new gtsam::Vector3(r->logmap(*g));
@@ -125,7 +125,7 @@ gtsam::Rot3* Rot3_expmapH(const gtsam::Rot3* r,     //
                           const gtsam::Vector3* v,  //
                           gtsam::Matrix* H1,        //
                           gtsam::Matrix* H2) {      //
-    return new gtsam::Rot3(r->expmap(*v, *H1, *H2));
+    return new gtsam::Rot3(r->expmap(*v, H1, H2));
 }
 gtsam::Rot3* Rot3_Expmap(const gtsam::Vector3* omega) {
     return new gtsam::Rot3(gtsam::Rot3::Expmap(*omega, {}));
@@ -140,7 +140,7 @@ gtsam::Vector3* Rot3_logmapH(const gtsam::Rot3* r,  //
                              const gtsam::Rot3* g,  //
                              gtsam::Matrix* H1,     //
                              gtsam::Matrix* H2) {   //
-    return new gtsam::Vector3(r->logmap(*g, *H1, *H2));
+    return new gtsam::Vector3(r->logmap(*g, H1, H2));
 }
 gtsam::Unit3* Rot3_rotateUnit3(const gtsam::Rot3* r, const gtsam::Unit3* p) {
     return new gtsam::Unit3(r->rotate(*p));
@@ -152,13 +152,13 @@ gtsam::Unit3* Rot3_rotateUnit3H(const gtsam::Rot3* r,   //
                                 const gtsam::Unit3* p,  //
                                 gtsam::Matrix* H1,      //
                                 gtsam::Matrix* H2) {    //
-    return new gtsam::Unit3(r->rotate(*p, *H1, *H2));
+    return new gtsam::Unit3(r->rotate(*p, H1, H2));
 }
 gtsam::Point3* Rot3_rotatePoint3H(const gtsam::Rot3* r,    //
                                   const gtsam::Point3* p,  //
                                   gtsam::Matrix* H1,       //
                                   gtsam::Matrix* H2) {     //
-    return new gtsam::Point3(r->rotate(*p, *H1, *H2));
+    return new gtsam::Point3(r->rotate(*p, H1, H2));
 }
 gtsam::Unit3* Rot3_unrotateUnit3(const gtsam::Rot3* r, const gtsam::Unit3* p) {
     return new gtsam::Unit3(r->unrotate(*p));
@@ -171,13 +171,13 @@ gtsam::Unit3* Rot3_unrotateUnit3H(const gtsam::Rot3* r,   //
                                   const gtsam::Unit3* p,  //
                                   gtsam::Matrix* H1,      //
                                   gtsam::Matrix* H2) {    //
-    return new gtsam::Unit3(r->unrotate(*p, *H1, *H2));
+    return new gtsam::Unit3(r->unrotate(*p, H1, H2));
 }
 gtsam::Point3* Rot3_unrotatePoint3H(const gtsam::Rot3* r,    //
                                     const gtsam::Point3* p,  //
                                     gtsam::Matrix* H1,       //
                                     gtsam::Matrix* H2) {     //
-    return new gtsam::Point3(r->unrotate(*p, *H1, *H2));
+    return new gtsam::Point3(r->unrotate(*p, H1, H2));
 }
 bool Rot3_check_group_invariants(const gtsam::Rot3* a,  //
                                  const gtsam::Rot3* b) {
@@ -214,13 +214,13 @@ gtsam::Rot3* Rot3_RzRyRxH(double x, double y, double z,
                           gtsam::Matrix* H1,  //
                           gtsam::Matrix* H2,  //
                           gtsam::Matrix* H3) {
-    return new gtsam::Rot3(gtsam::Rot3::RzRyRx(x, y, z, *H1, *H2, *H3));
+    return new gtsam::Rot3(gtsam::Rot3::RzRyRx(x, y, z, H1, H2, H3));
 }
 gtsam::Rot3* Rot3_RzRyRxVector3(const gtsam::Vector3* xyz) {
     return new gtsam::Rot3(gtsam::Rot3::RzRyRx(*xyz));
 }
 gtsam::Rot3* Rot3_RzRyRxVector3H(const gtsam::Vector3* xyz, gtsam::Matrix* H) {
-    return new gtsam::Rot3(gtsam::Rot3::RzRyRx(*xyz, *H));
+    return new gtsam::Rot3(gtsam::Rot3::RzRyRx(*xyz, H));
 }
 gtsam::Rot3* Rot3_normalized(const gtsam::Rot3* r) {
     return new gtsam::Rot3(r->normalized());
@@ -235,13 +235,13 @@ double Rot3_yaw(const gtsam::Rot3* r) {
     return r->yaw();
 }
 double Rot3_rollH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return r->roll(*H);
+    return r->roll(H);
 }
 double Rot3_pitchH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return r->pitch(*H);
+    return r->pitch(H);
 }
 double Rot3_yawH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return r->yaw(*H);
+    return r->yaw(H);
 }
 gtsam::Vector3* Rot3_xyz(const gtsam::Rot3* r) {
     return new gtsam::Vector3(r->xyz());
@@ -253,20 +253,20 @@ gtsam::Vector3* Rot3_rpy(const gtsam::Rot3* r) {
     return new gtsam::Vector3(r->rpy());
 }
 gtsam::Vector3* Rot3_xyzH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return new gtsam::Vector3(r->xyz(*H));
+    return new gtsam::Vector3(r->xyz(H));
 }
 gtsam::Vector3* Rot3_yprH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return new gtsam::Vector3(r->ypr(*H));
+    return new gtsam::Vector3(r->ypr(H));
 }
 gtsam::Vector3* Rot3_rpyH(const gtsam::Rot3* r, gtsam::Matrix* H) {
-    return new gtsam::Vector3(r->rpy(*H));
+    return new gtsam::Vector3(r->rpy(H));
 }
 PtrPair Rot3_RQ(const gtsam::Matrix3* A) {
     std::pair<gtsam::Matrix3, gtsam::Vector3> p = gtsam::RQ(*A);
     return {new gtsam::Matrix3(p.first), new gtsam::Vector3(p.second)};
 }
 PtrPair Rot3_RQH(const gtsam::Matrix3* A, gtsam::Matrix* H) {
-    std::pair<gtsam::Matrix3, gtsam::Vector3> p = gtsam::RQ(*A, *H);
+    std::pair<gtsam::Matrix3, gtsam::Vector3> p = gtsam::RQ(*A, H);
     return {new gtsam::Matrix3(p.first), new gtsam::Vector3(p.second)};
 }
 gtsam::Quaternion* Rot3_toQuaternion(const gtsam::Rot3* r) {

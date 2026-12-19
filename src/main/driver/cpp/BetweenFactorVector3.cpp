@@ -27,6 +27,6 @@ gtsam::Vector3* BetweenFactorVector3_evaluateErrorH(  //
     const gtsam::Vector3* R2,                         //
     gtsam::Matrix* H1,                                //
     gtsam::Matrix* H2) {                              //
-    return new gtsam::Vector3(f->evaluateError(*R1, *R2, *H1, *H2));
+    return new gtsam::Vector3(f->evaluateError(*R1, *R2, H1, H2));
 }
 }

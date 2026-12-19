@@ -36,7 +36,7 @@ double Point2_norm2(const gtsam::Point2* p) {
     return gtsam::norm2(*p);
 }
 double Point2_norm2H(const gtsam::Point2* p, gtsam::Matrix* H) {
-    return gtsam::norm2(*p, *H);
+    return gtsam::norm2(*p, H);
 }
 double Point2_distance2(const gtsam::Point2* p, const gtsam::Point2* q) {
     return gtsam::distance2(*p, *q);
@@ -48,7 +48,7 @@ double Point2_distance2H(const gtsam::Point2* p,  //
                          const gtsam::Point2* q,  //
                          gtsam::Matrix* H1,       //
                          gtsam::Matrix* H2) {     //
-    return gtsam::distance2(*p, *q, *H1, *H2);
+    return gtsam::distance2(*p, *q, H1, H2);
 }
 bool Point2_check_group_invariants(const gtsam::Point2* a,  //
                                    const gtsam::Point2* b) {
@@ -87,7 +87,7 @@ gtsam::Point2* Point2_ComposeH(const gtsam::Point2* a,  //
                                gtsam::Matrix* H1,       //
                                gtsam::Matrix* H2) {     //
     return new gtsam::Point2(
-        gtsam::traits<gtsam::Point2>::Compose(*a, *b, *H1, *H2));
+        gtsam::traits<gtsam::Point2>::Compose(*a, *b, H1, H2));
 }
 gtsam::Point2* Point2_Between(const gtsam::Point2* r,    //
                               const gtsam::Point2* g) {  //
@@ -98,7 +98,7 @@ gtsam::Point2* Point2_BetweenH(const gtsam::Point2* r,  //
                                gtsam::Matrix* H1,       //
                                gtsam::Matrix* H2) {     //
     return new gtsam::Point2(
-        gtsam::traits<gtsam::Point2>::Between(*r, *g, *H1, *H2));
+        gtsam::traits<gtsam::Point2>::Between(*r, *g, H1, H2));
 }
 
 gtsam::Point2* Point2_Inverse(const gtsam::Point2* r) {
@@ -106,7 +106,7 @@ gtsam::Point2* Point2_Inverse(const gtsam::Point2* r) {
 }
 gtsam::Point2* Point2_InverseH(const gtsam::Point2* p,  //
                                gtsam::Matrix* H) {      //
-    return new gtsam::Point2(gtsam::traits<gtsam::Point2>::Inverse(*p, *H));
+    return new gtsam::Point2(gtsam::traits<gtsam::Point2>::Inverse(*p, H));
 }
 gtsam::Matrix* Point2_AdjointMap(const gtsam::Point2* r) {
     return new gtsam::Matrix(gtsam::traits<gtsam::Point2>::AdjointMap(*r));

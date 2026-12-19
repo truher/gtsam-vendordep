@@ -51,14 +51,14 @@ std::shared_ptr<gtsam::PlanarGyroFactor>* PlanarGyroFactor_FromRate(  //
 }
 gtsam::Rot2* PlanarGyroFactor_deltaR(const gtsam::PlanarGyroFactor* p,
                                      double bias, gtsam::Matrix* H) {
-    return new gtsam::Rot2(p->deltaR(bias, *H));
+    return new gtsam::Rot2(p->deltaR(bias, H));
 }
 gtsam::Rot2* PlanarGyroFactor_predict(const gtsam::PlanarGyroFactor* p,  //
                                       const gtsam::Rot2* Ri,             //
                                       double bias,                       //
                                       gtsam::Matrix* H1,                 //
                                       gtsam::Matrix* H2) {               //
-    return new gtsam::Rot2(p->predict(*Ri, bias, *H1, *H2));
+    return new gtsam::Rot2(p->predict(*Ri, bias, H1, H2));
 }
 double PlanarGyroFactor_computeError(const gtsam::PlanarGyroFactor* p,  //
                                      const gtsam::Rot2* Ri,             //
@@ -67,7 +67,7 @@ double PlanarGyroFactor_computeError(const gtsam::PlanarGyroFactor* p,  //
                                      gtsam::Matrix* H1,                 //
                                      gtsam::Matrix* H2,                 //
                                      gtsam::Matrix* H3) {               //
-    return p->computeError(*Ri, *Rj, bias, *H1, *H2, *H3);
+    return p->computeError(*Ri, *Rj, bias, H1, H2, H3);
 }
 gtsam::Vector* PlanarGyroFactor_evaluateError(  //
     const gtsam::PlanarGyroFactor* f,           //
@@ -77,6 +77,6 @@ gtsam::Vector* PlanarGyroFactor_evaluateError(  //
     gtsam::Matrix* H1,                          //
     gtsam::Matrix* H2,                          //
     gtsam::Matrix* H3) {                        //
-    return new gtsam::Vector(f->evaluateError(*Pi, *Pj, bias, *H1, *H2, *H3));
+    return new gtsam::Vector(f->evaluateError(*Pi, *Pj, bias, H1, H2, H3));
 }
 }

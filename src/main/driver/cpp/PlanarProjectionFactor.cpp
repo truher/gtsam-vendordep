@@ -24,7 +24,7 @@ gtsam::Vector2* PlanarProjectionFactor1_evaluateError(  //
     gtsam::PlanarProjectionFactor1* p,                  //
     const gtsam::Pose2* wTb,                            //
     gtsam::Matrix* HwTb) {                              //
-    return new gtsam::Vector2(p->evaluateError(*wTb, *HwTb));
+    return new gtsam::Vector2(p->evaluateError(*wTb, HwTb));
 }
 std::shared_ptr<gtsam::PlanarProjectionFactor2>* PlanarProjectionFactor2(  //
     const gtsam::Key poseKey,                                              //
@@ -44,7 +44,7 @@ gtsam::Vector2* PlanarProjectionFactor2_evaluateError(  //
     gtsam::Matrix* HwTb,                                //
     gtsam::Matrix* Hlandmark) {                         //
     return new gtsam::Vector2(                          //
-        p->evaluateError(*wTb, *landmark, *HwTb, *Hlandmark));
+        p->evaluateError(*wTb, *landmark, HwTb, Hlandmark));
 }
 std::shared_ptr<gtsam::PlanarProjectionFactor3>* PlanarProjectionFactor3(  //
     const gtsam::Key poseKey,                                              //
@@ -66,7 +66,7 @@ gtsam::Vector* PlanarProjectionFactor3_evaluateError(  //
     gtsam::Matrix* HbTc,                               //
     gtsam::Matrix* Hcalib) {                           //
     return new gtsam::Vector(                          //
-        p->evaluateError(*wTb, *bTc, *calib, *HwTb, *HbTc, *Hcalib));
+        p->evaluateError(*wTb, *bTc, *calib, HwTb, HbTc, Hcalib));
 }
 std::shared_ptr<gtsam::PlanarProjectionFactor4>* PlanarProjectionFactor4(  //
     const gtsam::Key poseKey,                                              //
@@ -82,6 +82,6 @@ gtsam::Vector2* PlanarProjectionFactor4_evaluateError(  //
     gtsam::PlanarProjectionFactor4* p,                  //
     const gtsam::Pose2* wTb,                            //
     gtsam::Matrix* HwTb) {                              //
-    return new gtsam::Vector2(p->evaluateError(*wTb, *HwTb));
+    return new gtsam::Vector2(p->evaluateError(*wTb, HwTb));
 }
 }

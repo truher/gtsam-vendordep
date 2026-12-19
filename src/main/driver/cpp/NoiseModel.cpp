@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
 #include <gtsam/base/Matrix.h>
+
+#include <cmath>
 // supplies necessary manifold traits!
 #include <gtsam/base/VectorSpace.h>
 #include <gtsam/linear/NoiseModel.h>
@@ -94,10 +95,12 @@ gtsam::Matrix* noiseModel_Gaussian_information(
 }
 gtsam::Matrix* noiseModel_Gaussian_Whiten(
     const gtsam::noiseModel::Gaussian* model, const gtsam::Matrix* H) {
+    // returns R * H
     return new gtsam::Matrix(model->Whiten(*H));
 }
 void noiseModel_Gaussian_WhitenInPlace(const gtsam::noiseModel::Gaussian* model,
                                        gtsam::Matrix* H) {
+    // sets H = R * H
     model->WhitenInPlace(*H);
 }
 std::shared_ptr<gtsam::noiseModel::Diagonal>* noiseModel_Gaussian_QR(
@@ -293,6 +296,7 @@ gtsam::Vector* noiseModel_Robust_whiten(const gtsam::noiseModel::Robust* model,
 }
 gtsam::Matrix* noiseModel_Robust_Whiten(const gtsam::noiseModel::Robust* model,
                                         const gtsam::Matrix* H) {
+    // returns R * H
     return new gtsam::Matrix(model->Whiten(*H));
 }
 gtsam::Vector* noiseModel_Robust_unwhiten(

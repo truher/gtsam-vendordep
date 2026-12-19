@@ -14,7 +14,7 @@ public class AHRSFactor extends NoiseModelFactor {
 
     private enum FF {
         AHRSFactor(ADDRESS, JAVA_LONG, JAVA_LONG, JAVA_LONG, ADDRESS),
-        AHRSFactor_evaluateError(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);
+        AHRSFactor_evaluateError(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);
 
         private final MethodHandle h;
 
@@ -45,11 +45,11 @@ public class AHRSFactor extends NoiseModelFactor {
 
     public Vector3 evaluateError(Rot3 rot_i, Rot3 rot_j, Vector3 bias) {
         return new Vector3((MemorySegment) FF.AHRSFactor_evaluateError.invoke(
-                rot_i.ptr, rot_j.ptr, bias.ptr, MemorySegment.NULL, MemorySegment.NULL, MemorySegment.NULL));
+                ptr, rot_i.ptr, rot_j.ptr, bias.ptr, MemorySegment.NULL, MemorySegment.NULL, MemorySegment.NULL));
     }
 
     public Vector3 evaluateError(Rot3 rot_i, Rot3 rot_j, Vector3 bias, Matrix H1, Matrix H2, Matrix H3) {
         return new Vector3((MemorySegment) FF.AHRSFactor_evaluateError.invoke(
-                rot_i.ptr, rot_j.ptr, bias.ptr, H1.ptr, H2.ptr, H3.ptr));
+                ptr, rot_i.ptr, rot_j.ptr, bias.ptr, H1.ptr, H2.ptr, H3.ptr));
     }
 }

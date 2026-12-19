@@ -65,6 +65,10 @@ public class GenericProjectionFactor4 extends NonlinearFactor {
                 GenericProjectionFactor4::new);
     }
 
+    /**
+     * @param wTb  world to body pose3
+     * @param HwTb Optional 2x6 Jacobian
+     */
     public Vector2 evaluateError(Pose3 wTb, Matrix HwTb) {
         return new Vector2((MemorySegment) FF.GenericProjectionFactor4_evaluateError.invoke(
                 ptr, wTb.ptr, HwTb.ptr));

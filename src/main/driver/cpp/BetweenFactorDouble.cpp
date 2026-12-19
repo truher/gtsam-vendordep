@@ -25,6 +25,6 @@ gtsam::Vector1* BetweenFactorDouble_evaluateErrorH(  //
     double R2,                                       //
     gtsam::Matrix* H1,                               //
     gtsam::Matrix* H2) {                             //
-    return new gtsam::Vector1(f->evaluateError(R1, R2, *H1, *H2));
+    return new gtsam::Vector1(f->evaluateError(R1, R2, H1, H2));
 }
 }

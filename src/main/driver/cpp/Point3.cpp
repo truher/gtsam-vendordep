@@ -40,7 +40,7 @@ gtsam::Point3* Point3_crossPoint3Point3H(const gtsam::Point3* p,  //
                                          const gtsam::Point3* q,  //
                                          gtsam::Matrix* H1,       //
                                          gtsam::Matrix* H2) {     //
-    return new gtsam::Point3(gtsam::cross(*p, *q, *H1, *H2));
+    return new gtsam::Point3(gtsam::cross(*p, *q, H1, H2));
 }
 gtsam::Point3* Point3_cross(const gtsam::Point3* p,    //
                             const gtsam::Point3* q) {  //
@@ -81,7 +81,7 @@ gtsam::Point3* Point3_ComposeH(const gtsam::Point3* a,  //
                                gtsam::Matrix* H1,       //
                                gtsam::Matrix* H2) {     //
     return new gtsam::Point3(
-        gtsam::traits<gtsam::Point3>::Compose(*a, *b, *H1, *H2));
+        gtsam::traits<gtsam::Point3>::Compose(*a, *b, H1, H2));
 }
 gtsam::Point3* Point3_Between(const gtsam::Point3* r,    //
                               const gtsam::Point3* g) {  //
@@ -92,14 +92,14 @@ gtsam::Point3* Point3_BetweenH(const gtsam::Point3* r,  //
                                gtsam::Matrix* H1,       //
                                gtsam::Matrix* H2) {     //
     return new gtsam::Point3(
-        gtsam::traits<gtsam::Point3>::Between(*r, *g, *H1, *H2));
+        gtsam::traits<gtsam::Point3>::Between(*r, *g, H1, H2));
 }
 gtsam::Point3* Point3_Inverse(const gtsam::Point3* r) {
     return new gtsam::Point3(gtsam::traits<gtsam::Point3>::Inverse(*r));
 }
 gtsam::Point3* Point3_InverseH(const gtsam::Point3* p,  //
                                gtsam::Matrix* H) {      //
-    return new gtsam::Point3(gtsam::traits<gtsam::Point3>::Inverse(*p, *H));
+    return new gtsam::Point3(gtsam::traits<gtsam::Point3>::Inverse(*p, H));
 }
 gtsam::Matrix* Point3_AdjointMap(const gtsam::Point3* r) {
     return new gtsam::Matrix(gtsam::traits<gtsam::Point3>::AdjointMap(*r));
@@ -116,7 +116,7 @@ double Point3_dotPoint3Point3H(const gtsam::Point3* p,  //
                                const gtsam::Point3* q,
                                gtsam::Matrix* H1,    //
                                gtsam::Matrix* H2) {  //
-    return gtsam::dot(*p, *q, *H1, *H2);
+    return gtsam::dot(*p, *q, H1, H2);
 }
 gtsam::Point3* Point3_normalize(const gtsam::Point3* p) {
     return new gtsam::Point3(gtsam::normalize(*p));
@@ -130,7 +130,7 @@ double Point3_norm3(const gtsam::Point3* p) {
 }
 double Point3_norm3H(const gtsam::Point3* p,  //
                      gtsam::Matrix* H) {      //
-    return gtsam::norm3(*p, *H);
+    return gtsam::norm3(*p, H);
 }
 double Point3_norm(const gtsam::Point3* p) {
     return p->norm();
@@ -143,7 +143,7 @@ double Point3_distance3H(const gtsam::Point3* p,  //
                          const gtsam::Point3* q,  //
                          gtsam::Matrix* H1,       //
                          gtsam::Matrix* H2) {     //
-    return gtsam::distance3(*p, *q, *H1, *H2);
+    return gtsam::distance3(*p, *q, H1, H2);
 }
 gtsam::Point3* Point3_interpolate(const gtsam::Point3* X,  //
                                   const gtsam::Point3* Y,  //

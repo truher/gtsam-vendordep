@@ -40,7 +40,7 @@ gtsam::Point2* Cal3DS2_uncalibrateH(const gtsam::Cal3DS2* c,  //
                                     const gtsam::Point2* p,   //
                                     gtsam::Matrix* H1,        //
                                     gtsam::Matrix* H2) {      //
-    return new gtsam::Point2(c->uncalibrate(*p, *H1, *H2));
+    return new gtsam::Point2(c->uncalibrate(*p, H1, H2));
 }
 gtsam::Point2* Cal3DS2_calibrate(const gtsam::Cal3DS2* c,
                                  const gtsam::Point2* p) {
@@ -50,7 +50,7 @@ gtsam::Point2* Cal3DS2_calibrateH(const gtsam::Cal3DS2* c,  //
                                   const gtsam::Point2* p,   //
                                   gtsam::Matrix* H1,        //
                                   gtsam::Matrix* H2) {      //
-    return new gtsam::Point2(c->calibrate(*p, *H1, *H2));
+    return new gtsam::Point2(c->calibrate(*p, H1, H2));
 }
 gtsam::Matrix* Cal3DS2_D2d_calibration(const gtsam::Cal3DS2* k,
                                        const gtsam::Point2* p) {

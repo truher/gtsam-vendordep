@@ -25,7 +25,7 @@ gtsam::Pose3* Pose3_composeH(const gtsam::Pose3* p,   //
                              const gtsam::Pose3* p2,  //
                              gtsam::Matrix* H1,       //
                              gtsam::Matrix* H2) {     //
-    return new gtsam::Pose3(p->compose(*p2, *H1, *H2));
+    return new gtsam::Pose3(p->compose(*p2, H1, H2));
 }
 gtsam::Pose3* Pose3_between(const gtsam::Pose3* p,  //
                             const gtsam::Pose3* p2) {
@@ -35,7 +35,7 @@ gtsam::Pose3* Pose3_betweenH(const gtsam::Pose3* p,  //
                              const gtsam::Pose3* p2,
                              gtsam::Matrix* H1,    //
                              gtsam::Matrix* H2) {  //
-    return new gtsam::Pose3(p->between(*p2, *H1, *H2));
+    return new gtsam::Pose3(p->between(*p2, H1, H2));
 }
 gtsam::Pose3* Pose3_retract(const gtsam::Pose3* p,  //
                             const gtsam::Vector6* v) {
@@ -45,7 +45,7 @@ gtsam::Pose3* Pose3_retractH(const gtsam::Pose3* p,    //
                              const gtsam::Vector6* v,  //
                              gtsam::Matrix* H1,        //
                              gtsam::Matrix* H2) {      //
-    return new gtsam::Pose3(p->retract(*v, *H1, *H2));
+    return new gtsam::Pose3(p->retract(*v, H1, H2));
 }
 gtsam::Vector6* Pose3_localCoordinates(const gtsam::Pose3* a,
                                        const gtsam::Pose3* b) {
@@ -55,13 +55,13 @@ gtsam::Vector6* Pose3_localCoordinatesH(const gtsam::Pose3* a,  //
                                         const gtsam::Pose3* b,  //
                                         gtsam::Matrix* H1,      //
                                         gtsam::Matrix* H2) {    //
-    return new gtsam::Vector6(a->localCoordinates(*b, *H1, *H2));
+    return new gtsam::Vector6(a->localCoordinates(*b, H1, H2));
 }
 gtsam::Pose3* Pose3_inverse(const gtsam::Pose3* p) {
     return new gtsam::Pose3(p->inverse());
 }
 gtsam::Pose3* Pose3_inverseH(const gtsam::Pose3* p, gtsam::Matrix* H) {
-    return new gtsam::Pose3(p->inverse(*H));
+    return new gtsam::Pose3(p->inverse(H));
 }
 /** underlying AdjointMap returns Matrix3 but we coerce to dynamic. */
 gtsam::Matrix* Pose3_AdjointMap(const gtsam::Pose3* p) {
@@ -71,13 +71,13 @@ gtsam::Pose3* Pose3_expmapH(const gtsam::Pose3* p,    //
                             const gtsam::Vector6* v,  //
                             gtsam::Matrix* H1,        //
                             gtsam::Matrix* H2) {
-    return new gtsam::Pose3(p->expmap(*v, *H1, *H2));
+    return new gtsam::Pose3(p->expmap(*v, H1, H2));
 }
 gtsam::Vector6* Pose3_logmapH(const gtsam::Pose3* p,  //
                               const gtsam::Pose3* g,  //
                               gtsam::Matrix* H1,      //
                               gtsam::Matrix* H2) {
-    return new gtsam::Vector6(p->logmap(*g, *H1, *H2));
+    return new gtsam::Vector6(p->logmap(*g, H1, H2));
 }
 gtsam::Vector6* Pose3_logmap(const gtsam::Pose3* r, const gtsam::Pose3* g) {
     return new gtsam::Vector6(r->logmap(*g));
@@ -104,7 +104,7 @@ gtsam::Unit3* Pose3_bearingPoint3H(const gtsam::Pose3* p,    //
                                    const gtsam::Point3* pt,  //
                                    gtsam::Matrix* H1,        //
                                    gtsam::Matrix* H2) {      //
-    return new gtsam::Unit3(p->bearing(*pt, *H1, *H2));
+    return new gtsam::Unit3(p->bearing(*pt, H1, H2));
 }
 gtsam::Unit3* Pose3_bearingPose3(const gtsam::Pose3* p, gtsam::Pose3* p2) {
     return new gtsam::Unit3(p->bearing(*p2));
@@ -113,7 +113,7 @@ gtsam::Unit3* Pose3_bearingPose3H(const gtsam::Pose3* p,   //
                                   const gtsam::Pose3* p2,  //
                                   gtsam::Matrix* H1,       //
                                   gtsam::Matrix* H2) {     //
-    return new gtsam::Unit3(p->bearing(*p2, *H1, *H2));
+    return new gtsam::Unit3(p->bearing(*p2, H1, H2));
 }
 double Pose3_rangePoint3(const gtsam::Pose3* p, gtsam::Point3* pt) {
     return p->range(*pt);
@@ -122,7 +122,7 @@ double Pose3_rangePoint3H(const gtsam::Pose3* p,  //
                           gtsam::Point3* pt,      //
                           gtsam::Matrix* H1,      //
                           gtsam::Matrix* H2) {    //
-    return p->range(*pt, *H1, *H2);
+    return p->range(*pt, H1, H2);
 }
 double Pose3_rangePose3(const gtsam::Pose3* p,  //
                         gtsam::Pose3* p2) {     //
@@ -132,7 +132,7 @@ double Pose3_rangePose3H(const gtsam::Pose3* p,  //
                          gtsam::Pose3* p2,       //
                          gtsam::Matrix* H1,      //
                          gtsam::Matrix* H2) {    //
-    return p->range(*p2, *H1, *H2);
+    return p->range(*p2, H1, H2);
 }
 gtsam::Vector6* Pose3_logmap_default(const gtsam::Pose3* a,    //
                                      const gtsam::Pose3* b) {  //
@@ -150,21 +150,21 @@ gtsam::Vector6* Pose3_AdjointH(const gtsam::Pose3* p,     //
                                const gtsam::Vector6* xi,  //
                                gtsam::Matrix* H1,         //
                                gtsam::Matrix* H2) {       //
-    return new gtsam::Vector6(p->Adjoint(*xi, *H1, *H2));
+    return new gtsam::Vector6(p->Adjoint(*xi, H1, H2));
 }
 gtsam::Rot3* Pose3_rotation(const gtsam::Pose3* p) {
     return new gtsam::Rot3(p->rotation());
 }
 gtsam::Rot3* Pose3_rotationH(const gtsam::Pose3* p,  //
                              gtsam::Matrix* H) {     //
-    return new gtsam::Rot3(p->rotation(*H));
+    return new gtsam::Rot3(p->rotation(H));
 }
 gtsam::Point3* Pose3_translation(const gtsam::Pose3* p) {
     return new gtsam::Point3(p->translation());
 }
 gtsam::Point3* Pose3_translationH(const gtsam::Pose3* p,  //
                                   gtsam::Matrix* H) {     //
-    return new gtsam::Point3(p->translation(*H));
+    return new gtsam::Point3(p->translation(H));
 }
 gtsam::Point3* Pose3_transformTo(const gtsam::Pose3* p,         //
                                  const gtsam::Point3* point) {  //
@@ -174,7 +174,7 @@ gtsam::Point3* Pose3_transformToH(const gtsam::Pose3* p,       //
                                   const gtsam::Point3* point,  //
                                   gtsam::Matrix* Dpose,        //
                                   gtsam::Matrix* Dpoint) {     //
-    return new gtsam::Point3(p->transformTo(*point, *Dpose, *Dpoint));
+    return new gtsam::Point3(p->transformTo(*point, Dpose, Dpoint));
 }
 gtsam::Point3* Pose3_transformFrom(const gtsam::Pose3* p,         //
                                    const gtsam::Point3* point) {  //
@@ -184,7 +184,7 @@ gtsam::Point3* Pose3_transformFromH(const gtsam::Pose3* p,       //
                                     const gtsam::Point3* point,  //
                                     gtsam::Matrix* Dpose,        //
                                     gtsam::Matrix* Dpoint) {     //
-    return new gtsam::Point3(p->transformFrom(*point, *Dpose, *Dpoint));
+    return new gtsam::Point3(p->transformFrom(*point, Dpose, Dpoint));
 }
 gtsam::Pose3* Pose3_interpolate(const gtsam::Pose3* X,  //
                                 const gtsam::Pose3* Y,  //
@@ -197,7 +197,7 @@ gtsam::Pose3* Pose3_interpolateH(const gtsam::Pose3* X,  //
                                  gtsam::Matrix* H1,      //
                                  gtsam::Matrix* H2,      //
                                  gtsam::Matrix* H3) {    //
-    return new gtsam::Pose3(gtsam::interpolate(*X, *Y, t, *H1, *H2, *H3));
+    return new gtsam::Pose3(gtsam::interpolate(*X, *Y, t, H1, H2, H3));
 }
 
 gtsam::Pose3* Pose3_interpolateRt(const gtsam::Pose3* X,  //
@@ -211,7 +211,7 @@ gtsam::Pose3* Pose3_interpolateRtH(const gtsam::Pose3* X,  //
                                    gtsam::Matrix* H1,      //
                                    gtsam::Matrix* H2,      //
                                    gtsam::Matrix* H3) {    //
-    return new gtsam::Pose3(X->interpolateRt(*Y, t, *H1, *H2, *H3));
+    return new gtsam::Pose3(X->interpolateRt(*Y, t, H1, H2, H3));
 }
 gtsam::Pose3* Pose3_transformPoseFrom(const gtsam::Pose3* a,    //
                                       const gtsam::Pose3* b) {  //
@@ -221,7 +221,7 @@ gtsam::Pose3* Pose3_transformPoseFromH(const gtsam::Pose3* a,  //
                                        const gtsam::Pose3* b,
                                        gtsam::Matrix* H1,    //
                                        gtsam::Matrix* H2) {  //
-    return new gtsam::Pose3(a->transformPoseFrom(*b, *H1, *H2));
+    return new gtsam::Pose3(a->transformPoseFrom(*b, H1, H2));
 }
 gtsam::Pose3* Pose3_transformPoseTo(const gtsam::Pose3* a,    //
                                     const gtsam::Pose3* b) {  //
@@ -231,7 +231,7 @@ gtsam::Pose3* Pose3_transformPoseToH(const gtsam::Pose3* a,  //
                                      const gtsam::Pose3* b,  //
                                      gtsam::Matrix* H1,      //
                                      gtsam::Matrix* H2) {    //
-    return new gtsam::Pose3(a->transformPoseTo(*b, *H1, *H2));
+    return new gtsam::Pose3(a->transformPoseTo(*b, H1, H2));
 }
 gtsam::Pose3* Pose3_Create(const gtsam::Rot3* R,  //
                            const gtsam::Point3* t) {
@@ -241,6 +241,6 @@ gtsam::Pose3* Pose3_CreateH(const gtsam::Rot3* R,    //
                            const gtsam::Point3* t,  //
                            gtsam::Matrix* H1,       //
                            gtsam::Matrix* H2) {
-    return new gtsam::Pose3(gtsam::Pose3::Create(*R, *t, *H1, *H2));
+    return new gtsam::Pose3(gtsam::Pose3::Create(*R, *t, H1, H2));
 }
 }

@@ -36,6 +36,6 @@ gtsam::Vector6* BetweenFactorPose3_evaluateErrorH(  //
     const gtsam::Pose3* R2,                         //
     gtsam::Matrix* H1,                              //
     gtsam::Matrix* H2) {                            //
-    return new gtsam::Vector6(f->evaluateError(*R1, *R2, *H1, *H2));
+    return new gtsam::Vector6(f->evaluateError(*R1, *R2, H1, H2));
 }
 }

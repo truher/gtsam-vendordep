@@ -22,7 +22,9 @@ public class PlanarProjectionFactorTest {
      */
     @Test
     void testError1_1() {
+        // landmark is straight ahead
         Point3 landmark = new Point3(1, 0, 0);
+        // measured is at the center
         Point2 measured = new Point2(200, 200);
         Pose3 offset = new Pose3(
                 new Rot3(0, 0, 1, //
@@ -37,11 +39,15 @@ public class PlanarProjectionFactorTest {
         Matrix H = new Matrix();
         Vector2 err = factor.get().evaluateError(pose, H);
 
-        assertTrue(assert_equal(err, new Vector2(0.0, 0.0), 1e-6));
+        assertTrue(assert_equal(
+                new Vector2(0.0, 0.0),
+                err, 1e-6));
 
-        assertTrue(assert_equal(H, new Matrix(new double[][] { //
-                { 0, 200, 200 }, //
-                { 0, 0, 0 } }), 1e-6));
+        assertTrue(assert_equal(
+                new Matrix(new double[][] { //
+                        { 0, 200, 200 }, //
+                        { 0, 0, 0 } }),
+                H, 1e-6));
     }
 
     /**
@@ -49,7 +55,9 @@ public class PlanarProjectionFactorTest {
      */
     @Test
     void Error1_2() {
+        // landmark is ahead, left, and up
         Point3 landmark = new Point3(1, 1, 1);
+        // measured is the upper left corner
         Point2 measured = new Point2(0, 0);
         Pose3 offset = new Pose3(
                 new Rot3(0, 0, 1, //
@@ -64,11 +72,15 @@ public class PlanarProjectionFactorTest {
         Matrix H = new Matrix();
         Vector2 err = factor.get().evaluateError(pose, H);
 
-        assertTrue(assert_equal(err, new Vector2(0.0, 0.0), 1e-6));
+        assertTrue(assert_equal(
+                new Vector2(0.0, 0.0),
+                err, 1e-6));
 
-        assertTrue(assert_equal(H, new Matrix(new double[][] { //
-                { -200, 200, 400 }, //
-                { -200, 0, 200 } }), 1e-6));
+        assertTrue(assert_equal(
+                new Matrix(new double[][] { //
+                        { -200, 200, 400 }, //
+                        { -200, 0, 200 } }),
+                H, 1e-6));
     }
 
     /**

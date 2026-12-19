@@ -104,6 +104,6 @@ gtsam::Vector3* AHRSPose3Factor_evaluateError(  //
     gtsam::Matrix* H2,                          //
     gtsam::Matrix* H3) {                        //
     return new gtsam::Vector3(                  //
-        p->evaluateError(*pose_i, *pose_j, *bias, *H1, *H2, *H3));
+        p->evaluateError(*pose_i, *pose_j, *bias, H1, H2, H3));
 }
 }

@@ -26,7 +26,7 @@ gtsam::Vector2* PoseToPointFactorPose2Point2_evaluateError(
     const gtsam::Point2* wP,                                   //
     gtsam::Matrix* HwTb,                                       //
     gtsam::Matrix* HwP) {                                      //
-    return new gtsam::Vector2(p->evaluateError(*wTb, *wP, *HwTb, *HwP));
+    return new gtsam::Vector2(p->evaluateError(*wTb, *wP, HwTb, HwP));
 }
 std::shared_ptr<gtsam::PoseToPointFactor<gtsam::Pose3, gtsam::Point3>>*
 PoseToPointFactorPose3Point3(                //
@@ -45,6 +45,6 @@ gtsam::Vector3* PoseToPointFactorPose3Point3_evaluateError(
     const gtsam::Point3* wP,                                   //
     gtsam::Matrix* HwTb,                                       //
     gtsam::Matrix* HwP) {                                      //
-    return new gtsam::Vector3(p->evaluateError(*wTb, *wP, *HwTb, *HwP));
+    return new gtsam::Vector3(p->evaluateError(*wTb, *wP, HwTb, HwP));
 }
 }
