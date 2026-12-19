@@ -25,6 +25,7 @@ public class Matrix3 extends ForeignObject {
         Matrix3_compose(ADDRESS, ADDRESS, ADDRESS),
         Matrix3_plus(ADDRESS, ADDRESS, ADDRESS),
         Matrix3_times(ADDRESS, ADDRESS, JAVA_DOUBLE),
+        Matrix3_timesMatrix3(ADDRESS, ADDRESS, ADDRESS),
         Matrix3_timesVector3(ADDRESS, ADDRESS, ADDRESS),
         Matrix3_skewSymmetric(ADDRESS, ADDRESS),
         Matrix3_determinant(JAVA_DOUBLE, ADDRESS),
@@ -88,6 +89,10 @@ public class Matrix3 extends ForeignObject {
 
     public Matrix3 times(double a) {
         return new Matrix3((MemorySegment) FF.Matrix3_times.invoke(ptr, a));
+    }
+
+    public Matrix3 times(Matrix3 m) {
+        return new Matrix3((MemorySegment) FF.Matrix3_timesMatrix3.invoke(ptr, m.ptr));
     }
 
     public Vector3 times(Vector3 v) {

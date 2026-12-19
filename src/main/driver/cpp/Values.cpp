@@ -128,6 +128,17 @@ bool Values_insertRot3(gtsam::Values* v,          //
         return false;
     }
 }
+bool Values_insertVector3(gtsam::Values* v,             //
+                          const gtsam::Key j,           //
+                          const gtsam::Vector3* val) {  //
+    try {
+        v->insert(j, *val);
+        return true;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return false;
+    }
+}
 const gtsam::KeyVector* Values_keys(const gtsam::Values* v) {
     return new gtsam::KeyVector(v->keys());
 }
@@ -176,6 +187,33 @@ gtsam::Pose3* Values_atPose3(const gtsam::Values* v,  //
                              const gtsam::Key j) {    //
     try {
         return new gtsam::Pose3(v->at<gtsam::Pose3>(j));
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return nullptr;
+    }
+}
+gtsam::Rot2* Values_atRot2(const gtsam::Values* v,  //
+                           const gtsam::Key j) {    //
+    try {
+        return new gtsam::Rot2(v->at<gtsam::Rot2>(j));
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return nullptr;
+    }
+}
+gtsam::Rot3* Values_atRot3(const gtsam::Values* v,  //
+                           const gtsam::Key j) {    //
+    try {
+        return new gtsam::Rot3(v->at<gtsam::Rot3>(j));
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return nullptr;
+    }
+}
+gtsam::Vector3* Values_atVector3(const gtsam::Values* v,  //
+                                 const gtsam::Key j) {    //
+    try {
+        return new gtsam::Vector3(v->at<gtsam::Vector3>(j));
     } catch (const std::exception& e) {
         std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;

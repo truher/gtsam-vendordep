@@ -54,6 +54,19 @@ void NonlinearFactorGraph_addPriorRot2(gtsam::NonlinearFactorGraph* g,  //
                                        const gtsam::SharedNoiseModel* model) {
     g->addPrior(key, *prior, *model);
 }
+void NonlinearFactorGraph_addPriorRot3(gtsam::NonlinearFactorGraph* g,  //
+                                       gtsam::Key key,                  //
+                                       const gtsam::Rot3* prior,        //
+                                       const gtsam::SharedNoiseModel* model) {
+    g->addPrior(key, *prior, *model);
+}
+void NonlinearFactorGraph_addPriorVector3(
+    gtsam::NonlinearFactorGraph* g,  //
+    gtsam::Key key,                  //
+    const gtsam::Vector3* prior,     //
+    const gtsam::SharedNoiseModel* model) {
+    g->addPrior(key, *prior, *model);
+}
 std::shared_ptr<gtsam::GaussianFactorGraph>* NonlinearFactorGraph_linearize(  //
     const gtsam::NonlinearFactorGraph* g,                                     //
     const gtsam::Values* init) {

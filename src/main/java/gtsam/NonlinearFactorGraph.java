@@ -25,6 +25,8 @@ public class NonlinearFactorGraph extends FactorGraph {
         NonlinearFactorGraph_addPriorPoint2(null, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         NonlinearFactorGraph_addPriorPose2(null, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         NonlinearFactorGraph_addPriorRot2(null, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
+        NonlinearFactorGraph_addPriorRot3(null, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
+        NonlinearFactorGraph_addPriorVector3(null, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         NonlinearFactorGraph_linearize(ADDRESS, ADDRESS, ADDRESS),
         NonlinearFactorGraph_at(ADDRESS, ADDRESS, JAVA_INT),
         NonlinearFactorGraph_size(JAVA_INT, ADDRESS),
@@ -102,6 +104,26 @@ public class NonlinearFactorGraph extends FactorGraph {
         if (model.get().dim() != 1)
             throw new IllegalArgumentException();
         FF.NonlinearFactorGraph_addPriorRot2.invoke(
+                ptr, key.j, prior.ptr, model.ptr);
+    }
+
+    public void addPrior(
+            Key key,
+            Rot3 prior,
+            shared_ptr<? extends gtsam.noiseModel.Base> model) {
+        if (model.get().dim() != 3)
+            throw new IllegalArgumentException();
+        FF.NonlinearFactorGraph_addPriorRot3.invoke(
+                ptr, key.j, prior.ptr, model.ptr);
+    }
+
+    public void addPrior(
+            Key key,
+            Vector3 prior,
+            shared_ptr<? extends gtsam.noiseModel.Base> model) {
+        if (model.get().dim() != 3)
+            throw new IllegalArgumentException();
+        FF.NonlinearFactorGraph_addPriorVector3.invoke(
                 ptr, key.j, prior.ptr, model.ptr);
     }
 

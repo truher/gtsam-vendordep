@@ -60,6 +60,9 @@ public class Rot3 extends ForeignObject implements LieGroup<Rot3, Vector3> {
         Rot3_logmap(ADDRESS, ADDRESS, ADDRESS),
         Rot3_expmap(ADDRESS, ADDRESS, ADDRESS),
         Rot3_expmapH(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
+        Rot3_Expmap(ADDRESS, ADDRESS),
+        Rot3_Logmap(ADDRESS, ADDRESS),
+        Rot3_ExpmapDerivative(ADDRESS, ADDRESS),
         Rot3_logmapH(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
         Rot3_rotateUnit3(ADDRESS, ADDRESS, ADDRESS),
         Rot3_rotatePoint3(ADDRESS, ADDRESS, ADDRESS),
@@ -230,6 +233,18 @@ public class Rot3 extends ForeignObject implements LieGroup<Rot3, Vector3> {
     public Rot3 expmap(Vector3 v, Matrix H1, Matrix H2) {
         return new Rot3((MemorySegment) FF.Rot3_expmapH.invoke(
                 ptr, v.ptr, H1.ptr, H2.ptr));
+    }
+
+    public static Rot3 Expmap(Vector3 omega) {
+        return new Rot3((MemorySegment) FF.Rot3_Expmap.invoke(omega.ptr));
+    }
+
+    public static Vector3 Logmap(Rot3 R) {
+        return new Vector3((MemorySegment) FF.Rot3_Logmap.invoke(R.ptr));
+    }
+
+    public static Matrix3 ExpmapDerivative(Vector3 x) {
+        return new Matrix3((MemorySegment) FF.Rot3_ExpmapDerivative.invoke(x.ptr));
     }
 
     @Override

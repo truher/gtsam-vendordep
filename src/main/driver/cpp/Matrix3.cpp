@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
 #include <gtsam/base/Matrix.h>
+
+#include <cmath>
 
 extern "C" {
 gtsam::Matrix3* Matrix3(                 //
@@ -38,6 +39,10 @@ gtsam::Matrix3* Matrix3_plus(const gtsam::Matrix3* v,
 }
 gtsam::Matrix3* Matrix3_times(const gtsam::Matrix3* v, double a) {
     return new gtsam::Matrix3((*v) * a);
+}
+gtsam::Matrix3* Matrix3_timesMatrix3(const gtsam::Matrix3* a,
+                                     const gtsam::Matrix3* b) {
+    return new gtsam::Matrix3((*a) * (*b));
 }
 gtsam::Vector3* Matrix3_timesVector3(const gtsam::Matrix3* m,
                                      const gtsam::Vector3* v) {

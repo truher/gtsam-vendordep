@@ -32,6 +32,7 @@ public class Values extends ForeignObject {
         Values_insertPose3(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_insertRot2(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_insertRot3(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
+        Values_insertVector3(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_keys(ADDRESS, ADDRESS),
         Values_insertCal3DS2(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_atDouble(ADDRESS, ADDRESS, JAVA_LONG),
@@ -39,6 +40,9 @@ public class Values extends ForeignObject {
         Values_atPoint3(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atPose2(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atPose3(ADDRESS, ADDRESS, JAVA_LONG),
+        Values_atRot2(ADDRESS, ADDRESS, JAVA_LONG),
+        Values_atRot3(ADDRESS, ADDRESS, JAVA_LONG),
+        Values_atVector3(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atCal3DS2(ADDRESS, ADDRESS, JAVA_LONG),
         Values_exists(JAVA_BOOLEAN, ADDRESS, JAVA_LONG),
         Values_clear(null, ADDRESS),
@@ -204,6 +208,14 @@ public class Values extends ForeignObject {
             throw new ValuesKeyAlreadyExists(j);
     }
 
+    /**
+     * @throws ValuesKeyAlreadyExists
+     */
+    public void insert(Key j, Vector3 p) {
+        if (!((boolean) FF.Values_insertVector3.invoke(ptr, j.j, p.ptr)))
+            throw new ValuesKeyAlreadyExists(j);
+    }
+
     public KeyVector keys() {
         return new KeyVector((MemorySegment) FF.Values_keys.invoke(ptr));
     }
@@ -261,6 +273,36 @@ public class Values extends ForeignObject {
             throw new AtException(j);
         }
         return new Pose3(p);
+    }
+
+    /**
+     * @throws AtException if the key is missing or if the value has the wrong type.
+     */
+    public Rot2 atRot2(Key j) {
+        MemorySegment p = (MemorySegment) FF.Values_atRot2.invoke(ptr, j.j);
+        if (p.equals(MemorySegment.NULL)) {
+            throw new AtException(j);
+        }
+        return new Rot2(p);
+    }
+
+    /**
+     * @throws AtException if the key is missing or if the value has the wrong type.
+     */
+    public Rot3 atRot3(Key j) {
+        MemorySegment p = (MemorySegment) FF.Values_atRot3.invoke(ptr, j.j);
+        if (p.equals(MemorySegment.NULL)) {
+            throw new AtException(j);
+        }
+        return new Rot3(p);
+    }
+
+    public Vector3 atVector3(Key j) {
+        MemorySegment p = (MemorySegment) FF.Values_atVector3.invoke(ptr, j.j);
+        if (p.equals(MemorySegment.NULL)) {
+            throw new AtException(j);
+        }
+        return new Vector3(p);
     }
 
     /**

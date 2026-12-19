@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
-#include <cmath>
 #include <gtsam/geometry/Rot3.h>
+
+#include <cmath>
 
 #include "pairs.h"
 
@@ -125,6 +126,15 @@ gtsam::Rot3* Rot3_expmapH(const gtsam::Rot3* r,     //
                           gtsam::Matrix* H1,        //
                           gtsam::Matrix* H2) {      //
     return new gtsam::Rot3(r->expmap(*v, *H1, *H2));
+}
+gtsam::Rot3* Rot3_Expmap(const gtsam::Vector3* omega) {
+    return new gtsam::Rot3(gtsam::Rot3::Expmap(*omega, {}));
+}
+gtsam::Vector3* Rot3_Logmap(const gtsam::Rot3* R) {
+    return new gtsam::Vector3(gtsam::Rot3::Logmap(*R, {}));
+}
+gtsam::Matrix3* Rot3_ExpmapDerivative(const gtsam::Vector3* x) {
+    return new gtsam::Matrix3(gtsam::Rot3::ExpmapDerivative(*x));
 }
 gtsam::Vector3* Rot3_logmapH(const gtsam::Rot3* r,  //
                              const gtsam::Rot3* g,  //
