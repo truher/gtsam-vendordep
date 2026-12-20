@@ -92,4 +92,26 @@ gtsam::Vector2* GenericProjectionFactor4_evaluateError(  //
     gtsam::Matrix* HwTb) {                               //
     return new gtsam::Vector2(p->evaluateError(*wTb, HwTb));
 }
+std::shared_ptr<gtsam::GenericProjectionFactor5>* GenericProjectionFactor5(  //
+    const gtsam::Key poseKey_a,                                              //
+    const gtsam::Key poseKey_b,                                              //
+    double alpha,                                                            //
+    const gtsam::Point3* landmark,                                           //
+    const gtsam::Point2* measured,                                           //
+    const gtsam::Pose3* bTc,                                                 //
+    const gtsam::SharedNoiseModel* model,                                    //
+    const bool verboseCheirality) {                                          //
+    return new std::shared_ptr<gtsam::GenericProjectionFactor5>(             //
+        new gtsam::GenericProjectionFactor5(                                 //
+            poseKey_a, poseKey_b, alpha, *landmark, *measured, *bTc, *model,
+            verboseCheirality));
+}
+gtsam::Vector2* GenericProjectionFactor5_evaluateError(  //
+    gtsam::GenericProjectionFactor5* p,                  //
+    const gtsam::Pose3* wTb_a,                           //
+    const gtsam::Pose3* wTb_b,                           //
+    gtsam::Matrix* HwTb_a,                               //
+    gtsam::Matrix* HwTb_b) {                             //
+    return new gtsam::Vector2(p->evaluateError(*wTb_a, *wTb_b, HwTb_a, HwTb_b));
+}
 }

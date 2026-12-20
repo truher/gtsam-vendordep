@@ -227,4 +227,42 @@ public class PlanarProjectionFactorExtraTest {
                 Hpose, 1e-6));
     }
 
+    @Test
+    void test5() {
+        // landmark is ahead, left, and up
+        Point3 landmark = new Point3(1, 1, 1);
+        // measurement is the upper left corner
+        Point2 measured = new Point2(-1, -1);
+        Pose3 offset = new Pose3(
+                new Rot3(0, 0, 1, //
+                        -1, 0, 0, //
+                        0, -1, 0),
+                new Point3(0, 0, 0));
+        shared_ptr<Diagonal> model = Diagonal.Sigmas(new Vector2(1, 1));
+        shared_ptr<PlanarProjectionFactor5> factor = PlanarProjectionFactor5.newPlanarProjectionFactor5(
+                Key.X(0), Key.X(1), 0.5, landmark, measured, offset, model);
+        Pose2 pose_a = new Pose2(0, 1, 0);
+        Pose2 pose_b = new Pose2(0, -1, 0);
+        Matrix Hpose_a = new Matrix();
+        Matrix Hpose_b = new Matrix();
+
+        Vector2 err = factor.get().evaluateError(pose_a, pose_b, Hpose_a, Hpose_b);
+
+        assertTrue(assert_equal(
+                new Vector2(0.0, 0.0),
+                err, 1e-6));
+                
+        assertTrue(assert_equal(
+                new Matrix(new double[][] { //
+                        { -0.5, 0.5, 0.75 }, //
+                        { -0.5, 0, 0.25 } }),
+                Hpose_a, 1e-6));
+
+        assertTrue(assert_equal(
+                new Matrix(new double[][] { //
+                        { -0.5, 0.5, 1.25 }, //
+                        { -0.5, 0, 0.75 } }),
+                Hpose_b, 1e-6));
+    }
+
 }
