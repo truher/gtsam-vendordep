@@ -119,6 +119,9 @@ jobs:
   combine:
     name: Combine
     needs: [build-docker, build-host]
+    # temporarily run even if macos can't get scheduled
+    # TODO: remove this!
+    if: always()
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
