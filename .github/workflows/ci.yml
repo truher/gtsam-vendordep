@@ -49,6 +49,8 @@ jobs:
           # pattern: maven/release/*
           path: ~/.m2/repository
           merge-multiple: true
+      - name: ls
+        run: ls -la ~/.m2/repository
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
