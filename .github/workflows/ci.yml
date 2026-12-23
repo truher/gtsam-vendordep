@@ -1,6 +1,6 @@
 name: CI
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_call]
 
 jobs:
   validation:
@@ -29,20 +29,28 @@ jobs:
     runs-on: ubuntu-24.04
     container: ${{ matrix.container }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
       - name: Fetch all history and metadata
         run: |
           git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+      
+      - name: download thirdparty
+        # pulls the output from the previous job, if any
+        uses: actions/download-artifact@v8
+        with:
+          pattern: maven/release/*
+          path: ~/.m2/repository
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
         # env:
           # Loader debugging, to dependent library load events.
           # LD_DEBUG: libs,files
-        run: ./gradlew build --no-daemon ${{ matrix.build-options }}
+        run: ./gradlew build -PreleaseMode=true --no-daemon ${{ matrix.build-options }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact-name }}
@@ -76,6 +84,14 @@ jobs:
           java-version: 25
           architecture: ${{ matrix.architecture }}
       - uses: ilammy/msvc-dev-cmd@v1.13.0
+
+      - name: download thirdparty
+        # pulls the output from the previous job, if any
+        uses: actions/download-artifact@v8
+        with:
+          pattern: maven/release/*
+          path: ~/.m2/repository
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
@@ -87,7 +103,7 @@ jobs:
           # Required for the Windows build to complete, otherwise the linker OOMs.
           GRADLE_OPTS: "-Xmx2g"
         # no-daemon saves RAM.
-        run: ./gradlew build --no-daemon
+        run: ./gradlew build -PreleaseMode=true --no-daemon
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact-name }}
