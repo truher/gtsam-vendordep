@@ -46,7 +46,7 @@ jobs:
         # pulls the output from the previous job, if any
         uses: actions/download-artifact@v8
         with:
-          # pattern: maven/release/*
+          pattern: maven/*
           path: ~/.m2/repository
           merge-multiple: true
       - name: ls
