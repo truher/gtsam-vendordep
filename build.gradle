@@ -13,6 +13,7 @@ plugins {
 ext.wpilibVersion = "2027.+"
 
 repositories {
+  mavenLocal()
   mavenCentral()
 }
 // wpilibRepositories.use2027Repos()
