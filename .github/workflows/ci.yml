@@ -62,7 +62,7 @@ jobs:
         # env:
           # Loader debugging, to dependent library load events.
           # LD_DEBUG: libs,files
-        run: ./gradlew build --info -PreleaseMode=true --no-daemon ${{ matrix.build-options }}
+        run: ./gradlew build --debug -PreleaseMode=true --no-daemon ${{ matrix.build-options }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact-name }}
@@ -124,7 +124,7 @@ jobs:
           # Required for the Windows build to complete, otherwise the linker OOMs.
           GRADLE_OPTS: "-Xmx2g"
         # no-daemon saves RAM.
-        run: ./gradlew build --info -PreleaseMode=true --no-daemon
+        run: ./gradlew build --debug -PreleaseMode=true --no-daemon
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact-name }}
