@@ -46,9 +46,13 @@ jobs:
         # pulls the output from the previous job, if any
         uses: actions/download-artifact@v8
         with:
+          repository: truher/thirdparty-gtsam
+          run-id: 51507878033
+          github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
           # the previous step used name: Maven-thirdparty-gtsam
-          pattern: Maven-thirdparty-gtsam
+          name: Maven-thirdparty-gtsam
           path: ~/.m2/repository
+  
       - name: ls
         run: ls -lRa ~/.m2/repository
       - name: mv
@@ -103,9 +107,13 @@ jobs:
         # pulls the output from the previous job, if any
         uses: actions/download-artifact@v8
         with:
+          repository: truher/thirdparty-gtsam
+          run-id: 51507878033
+          github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
           # the previous step used name: Maven-thirdparty-gtsam
-          pattern: Maven-thirdparty-gtsam
+          name: Maven-thirdparty-gtsam
           path: ~/.m2/repository
+    
       - name: ls
         run: ls -lRa ~/.m2/repository
       - name: mv
