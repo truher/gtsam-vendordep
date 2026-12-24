@@ -46,12 +46,16 @@ jobs:
         # pulls the output from the previous job, if any
         uses: actions/download-artifact@v8
         with:
-          #pattern: maven/*
+          # the previous step used name: Maven-thirdparty-gtsam
+          pattern: Maven-thirdparty-gtsam
           path: ~/.m2/repository
-          merge-multiple: true
       - name: ls
         run: ls -lRa ~/.m2/repository
-
+      - name: mv
+        run: mv ~/.m2/repository/maven/release/* ~/.m2/repository
+      - name: ls
+        run: ls -lRa ~/.m2/repository
+        
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
@@ -99,9 +103,16 @@ jobs:
         # pulls the output from the previous job, if any
         uses: actions/download-artifact@v8
         with:
-          pattern: maven/release/*
+          # the previous step used name: Maven-thirdparty-gtsam
+          pattern: Maven-thirdparty-gtsam
           path: ~/.m2/repository
-
+      - name: ls
+        run: ls -lRa ~/.m2/repository
+      - name: mv
+        run: mv ~/.m2/repository/maven/release/* ~/.m2/repository
+      - name: ls
+        run: ls -lRa ~/.m2/repository
+        
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
@@ -157,5 +168,5 @@ jobs:
       #     ARTIFACTORY_PUBLISH_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD }}
       - uses: actions/upload-artifact@v7
         with:
-          name: Maven
+          name: Maven-gtsam-vendordep
           path: ~/releases
