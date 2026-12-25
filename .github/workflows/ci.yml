@@ -77,7 +77,7 @@ jobs:
           submodules: true
       - name: Fetch all history and metadata
         run: git fetch --prune --unshallow
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           # distribution: 'temurin'
           distribution: 'oracle-openjdk'
@@ -125,7 +125,7 @@ jobs:
           path: combiner/products/build/allOutputs
       - name: Flatten Artifacts
         run: rsync -a --delete combiner/products/build/allOutputs/*/* combiner/products/build/allOutputs/
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           # distribution: 'temurin'
           distribution: 'oracle-openjdk'
