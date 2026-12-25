@@ -42,7 +42,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           repository: truher/thirdparty-gtsam
-          run-id: 51507878033
+          run-id: 51815871060
           github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
           name: Maven
         
@@ -79,7 +79,8 @@ jobs:
         run: git fetch --prune --unshallow
       - uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
+          # distribution: 'temurin'
+          distribution: 'oracle-openjdk'
           java-version: 25
           architecture: ${{ matrix.architecture }}
       - uses: ilammy/msvc-dev-cmd@v1.13.0
@@ -89,7 +90,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           repository: truher/thirdparty-gtsam
-          run-id: 51507878033
+          run-id: 51815871060
           github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
           name: Maven
         
@@ -126,7 +127,8 @@ jobs:
         run: rsync -a --delete combiner/products/build/allOutputs/*/* combiner/products/build/allOutputs/
       - uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
+          # distribution: 'temurin'
+          distribution: 'oracle-openjdk'
           java-version: 25
       - name: Combine
         run: ./gradlew publish -Pthirdparty -PreleaseRepoPublish
