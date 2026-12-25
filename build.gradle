@@ -14,6 +14,7 @@ ext.wpilibVersion = "2027.+"
 
 repositories {
   maven {
+    // For development builds, thirdparty-gtsam is downloaded here.
     url uri("maven/release")
   }
   mavenCentral()

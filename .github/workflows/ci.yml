@@ -1,6 +1,6 @@
 name: CI
 
-on: [push, pull_request, workflow_call]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   validation:
@@ -8,9 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
       - uses: gradle/actions/wrapper-validation@v4
 
   build-docker:
@@ -34,33 +31,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
           submodules: true
           fetch-depth: 0
       - name: Fetch all history and metadata
         run: |
           git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
       
-      - name: download thirdparty
-        # this contains maven/release/org/wpilib/...
+      - name: Download thirdparty-gtsam
+        # For development builds, download into maven/release, where build.gradle will find it.
         uses: actions/download-artifact@v8
         with:
           repository: truher/thirdparty-gtsam
           run-id: 51507878033
           github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
-          name: Maven-thirdparty-gtsam
-  
-      - name: ls
-        shell: bash
-        run: ls -lRa
+          name: Maven
         
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
-        # env:
-          # Loader debugging, to dependent library load events.
-          # LD_DEBUG: libs,files
         run: ./gradlew build --debug -PreleaseMode=true --no-daemon ${{ matrix.build-options }}
       - uses: actions/upload-artifact@v7
         with:
@@ -86,8 +74,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
           submodules: true
       - name: Fetch all history and metadata
         run: git fetch --prune --unshallow
@@ -99,26 +85,18 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1.13.0
 
       - name: download thirdparty
-        # this contains maven/release/org/wpilib/...
+        # For development builds, download into maven/release, where build.gradle will find it.
         uses: actions/download-artifact@v8
         with:
           repository: truher/thirdparty-gtsam
           run-id: 51507878033
           github-token: ${{ secrets.THIRDPARTY_GTSAM_ARTIFACTS }}
-          name: Maven-thirdparty-gtsam
-    
-      - name: ls
-        shell: bash
-        run: ls -lRa
+          name: Maven
         
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
         env:
-          # Loader debugging, to dependent library load events.
-          # LD_DEBUG: libs,files
-          # DYLD_PRINT_LIBRARIES: 1
-          # DYLD_PRINT_RPATHS: 1
           # Required for the Windows build to complete, otherwise the linker OOMs.
           GRADLE_OPTS: "-Xmx2g"
         # no-daemon saves RAM.
@@ -131,9 +109,11 @@ jobs:
   combine:
     name: Combine
     needs: [build-docker, build-host]
+
     # temporarily run even if macos can't get scheduled
     # TODO: remove this!
     if: always()
+
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -149,22 +129,9 @@ jobs:
           distribution: 'temurin'
           java-version: 25
       - name: Combine
-        # if: |
-        #   !startsWith(github.ref, 'refs/tags/v')
         run: ./gradlew publish -Pthirdparty -PreleaseRepoPublish
         working-directory: combiner
-      # - name: Combine (Release)
-      #   if: |
-      #     github.repository_owner == 'wpilibsuite' &&
-      #     startsWith(github.ref, 'refs/tags/v')
-      #   run: |
-      #     ./gradlew publish -Pthirdparty
-      #   working-directory: combiner
-      #   env:
-      #     RUN_AZURE_ARTIFACTORY_RELEASE: 'TRUE'
-      #     ARTIFACTORY_PUBLISH_USERNAME: ${{ secrets.ARTIFACTORY_USERNAME }}
-      #     ARTIFACTORY_PUBLISH_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD }}
       - uses: actions/upload-artifact@v7
         with:
-          name: Maven-gtsam-vendordep
+          name: Maven
           path: ~/releases
