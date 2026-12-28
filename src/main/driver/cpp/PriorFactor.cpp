@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
 #include <gtsam/base/types.h>
 #include <gtsam/geometry/Cal3DS2.h>
+#include <gtsam/geometry/Cal3Fisheye.h>
 #include <gtsam/geometry/Pose2.h>
 #include <gtsam/geometry/Pose3.h>
 #include <gtsam/linear/NoiseModel.h>
@@ -68,5 +69,12 @@ std::shared_ptr<gtsam::PriorFactor<gtsam::Cal3DS2>>* PriorFactorCal3DS2(  //
     const gtsam::SharedNoiseModel* model) {                               //
     return new std::shared_ptr<gtsam::PriorFactor<gtsam::Cal3DS2>>(
         new gtsam::PriorFactor<gtsam::Cal3DS2>(key, *prior, *model));
+}
+std::shared_ptr<gtsam::PriorFactor<gtsam::Cal3Fisheye>>* PriorFactorCal3Fisheye(  //
+    const gtsam::Key key,                                                 //
+    const gtsam::Cal3Fisheye* prior,                                          //
+    const gtsam::SharedNoiseModel* model) {                               //
+    return new std::shared_ptr<gtsam::PriorFactor<gtsam::Cal3Fisheye>>(
+        new gtsam::PriorFactor<gtsam::Cal3Fisheye>(key, *prior, *model));
 }
 }

@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
 #include <gtsam/base/types.h>
 #include <gtsam/geometry/Cal3DS2.h>
+#include <gtsam/geometry/Cal3Fisheye.h>
 #include <gtsam/geometry/Pose2.h>
 #include <gtsam/geometry/Pose3.h>
 #include <gtsam/nonlinear/Values.h>
@@ -43,6 +44,17 @@ bool Values_insertValues(gtsam::Values* v, const gtsam::Values* u) {
 bool Values_insertCal3DS2(gtsam::Values* v,             //
                           const gtsam::Key j,           //
                           const gtsam::Cal3DS2* val) {  //
+    try {
+        v->insert(j, *val);
+        return true;
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return false;
+    }
+}
+bool Values_insertCal3Fisheye(gtsam::Values* v,                 //
+                              const gtsam::Key j,               //
+                              const gtsam::Cal3Fisheye* val) {  //
     try {
         v->insert(j, *val);
         return true;
@@ -223,6 +235,15 @@ gtsam::Cal3DS2* Values_atCal3DS2(const gtsam::Values* v,  //
                                  const gtsam::Key j) {    //
     try {
         return new gtsam::Cal3DS2(v->at<gtsam::Cal3DS2>(j));
+    } catch (const std::exception& e) {
+        std::cout << "caught exception: " << e.what() << std::endl;
+        return nullptr;
+    }
+}
+gtsam::Cal3Fisheye* Values_atCal3Fisheye(const gtsam::Values* v,  //
+                                         const gtsam::Key j) {    //
+    try {
+        return new gtsam::Cal3Fisheye(v->at<gtsam::Cal3Fisheye>(j));
     } catch (const std::exception& e) {
         std::cout << "caught exception: " << e.what() << std::endl;
         return nullptr;

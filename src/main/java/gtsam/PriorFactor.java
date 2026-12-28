@@ -13,7 +13,6 @@ import org.team100.foreign.Lib;
 /**
  * The generic works here because there are no methods; this
  * only exists to add things to the graph.
- * TODO: add methods, make separate classes.
  */
 public class PriorFactor<T> extends NoiseModelFactor {
     private enum FF {
@@ -24,7 +23,8 @@ public class PriorFactor<T> extends NoiseModelFactor {
         PriorFactorPose3(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         PriorFactorVector(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
         PriorFactorVector3(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
-        PriorFactorCal3DS2(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS);
+        PriorFactorCal3DS2(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
+        PriorFactorCal3Fisheye(ADDRESS, JAVA_LONG, ADDRESS, ADDRESS);
 
         private final MethodHandle h;
 
@@ -157,6 +157,17 @@ public class PriorFactor<T> extends NoiseModelFactor {
             throw new IllegalArgumentException();
         return new shared_ptr<>(
                 (MemorySegment) FF.PriorFactorCal3DS2.invoke(key.j, prior.ptr, model.ptr),
+                PriorFactor::new);
+    }
+
+    public static shared_ptr<PriorFactor<Cal3Fisheye>> PriorFactorCal3Fisheye(
+            Key key,
+            Cal3Fisheye prior,
+            shared_ptr<? extends gtsam.noiseModel.Base> model) {
+        if (model.get().dim() != 9)
+            throw new IllegalArgumentException();
+        return new shared_ptr<>(
+                (MemorySegment) FF.PriorFactorCal3Fisheye.invoke(key.j, prior.ptr, model.ptr),
                 PriorFactor::new);
     }
 }

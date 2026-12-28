@@ -10,7 +10,7 @@ import java.lang.invoke.MethodHandle;
 
 import org.team100.foreign.Lib;
 
-public class BetweenFactorDouble extends NoiseModelFactor {
+public class BetweenFactorDouble extends NoiseModelFactor implements BetweenFactor<Double, Vector1> {
 
     private enum FF {
         BetweenFactorDouble(ADDRESS, JAVA_LONG, JAVA_LONG, JAVA_DOUBLE, ADDRESS),
@@ -42,12 +42,14 @@ public class BetweenFactorDouble extends NoiseModelFactor {
         return new shared_ptr<>(sharedPtrPtr, BetweenFactorDouble::new);
     }
 
-    public Vector1 evaluateError(double R1, double R2) {
+    @Override
+    public Vector1 evaluateError(Double R1, Double R2) {
         return new Vector1(
                 (MemorySegment) FF.BetweenFactorDouble_evaluateError.invoke(ptr, R1, R2));
     }
 
-    public Vector1 evaluateError(double R1, double R2, Matrix H1, Matrix H2) {
+    @Override
+    public Vector1 evaluateError(Double R1, Double R2, Matrix H1, Matrix H2) {
         return new Vector1(
                 (MemorySegment) FF.BetweenFactorDouble_evaluateErrorH.invoke(
                         ptr, R1, R2, H1.ptr, H2.ptr));

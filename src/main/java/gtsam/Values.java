@@ -35,6 +35,7 @@ public class Values extends ForeignObject {
         Values_insertVector3(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_keys(ADDRESS, ADDRESS),
         Values_insertCal3DS2(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
+        Values_insertCal3Fisheye(JAVA_BOOLEAN, ADDRESS, JAVA_LONG, ADDRESS),
         Values_atDouble(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atPoint2(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atPoint3(ADDRESS, ADDRESS, JAVA_LONG),
@@ -44,6 +45,7 @@ public class Values extends ForeignObject {
         Values_atRot3(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atVector3(ADDRESS, ADDRESS, JAVA_LONG),
         Values_atCal3DS2(ADDRESS, ADDRESS, JAVA_LONG),
+        Values_atCal3Fisheye(ADDRESS, ADDRESS, JAVA_LONG),
         Values_exists(JAVA_BOOLEAN, ADDRESS, JAVA_LONG),
         Values_clear(null, ADDRESS),
         Values_size(JAVA_LONG, ADDRESS),
@@ -208,6 +210,11 @@ public class Values extends ForeignObject {
             throw new ValuesKeyAlreadyExists(j);
     }
 
+    public void insert(Key j, Cal3Fisheye p) {
+        if (!((boolean) FF.Values_insertCal3Fisheye.invoke(ptr, j.j, p.ptr)))
+            throw new ValuesKeyAlreadyExists(j);
+    }
+
     /**
      * @throws ValuesKeyAlreadyExists
      */
@@ -314,6 +321,14 @@ public class Values extends ForeignObject {
             throw new AtException(j);
         }
         return Cal3DS2.returned(p);
+    }
+
+    public Cal3Fisheye atCal3Fisheye(Key j) {
+        MemorySegment p = (MemorySegment) FF.Values_atCal3Fisheye.invoke(ptr, j.j);
+        if (p.equals(MemorySegment.NULL)) {
+            throw new AtException(j);
+        }
+        return Cal3Fisheye.returned(p);
     }
 
     public boolean exists(Key j) {

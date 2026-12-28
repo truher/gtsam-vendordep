@@ -17,10 +17,18 @@ std::shared_ptr<gtsam::BetweenFactor<gtsam::Pose2>>* BetweenFactorPose2(
     return new std::shared_ptr<gtsam::BetweenFactor<gtsam::Pose2>>(  //
         new gtsam::BetweenFactor<gtsam::Pose2>(key1, key2, *measured, *model));
 }
-/** @param p shared_ptr* */
-double BetweenFactorPose2_error(                  //
-    const gtsam::BetweenFactor<gtsam::Pose2>* p,  //
-    const gtsam::Values* v) {                     //
-    return p->error(*v);
+gtsam::Vector3* BetweenFactorPose2_evaluateError(  //
+    const gtsam::BetweenFactor<gtsam::Pose2>* f,   //
+    const gtsam::Pose2* R1,                        //
+    const gtsam::Pose2* R2) {                      //
+    return new gtsam::Vector3(f->evaluateError(*R1, *R2));
+}
+gtsam::Vector3* BetweenFactorPose2_evaluateErrorH(  //
+    const gtsam::BetweenFactor<gtsam::Pose2>* f,    //
+    const gtsam::Pose2* R1,                         //
+    const gtsam::Pose2* R2,                         //
+    gtsam::Matrix* H1,                              //
+    gtsam::Matrix* H2) {                            //
+    return new gtsam::Vector3(f->evaluateError(*R1, *R2, H1, H2));
 }
 }
