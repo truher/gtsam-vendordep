@@ -16,6 +16,10 @@ bool Testable_assert_equal_Cal3DS2(  //
     const gtsam::Cal3DS2* expected, const gtsam::Cal3DS2* actual, double tol) {
     return gtsam::assert_equal<gtsam::Cal3DS2>(*expected, *actual, tol);
 }
+bool Testable_assert_equal_Cal3Fisheye(  //
+    const gtsam::Cal3Fisheye* expected, const gtsam::Cal3Fisheye* actual, double tol) {
+    return gtsam::assert_equal<gtsam::Cal3Fisheye>(*expected, *actual, tol);
+}
 bool Testable_assert_equal_Double(  //
     double expected, double actual, double tol) {
     return gtsam::assert_equal<double>(expected, actual, tol);

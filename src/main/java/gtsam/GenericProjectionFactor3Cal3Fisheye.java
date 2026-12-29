@@ -18,8 +18,6 @@ import org.team100.foreign.Lib;
  * position relative to the robot center.
  * 
  * This factor can also be used for 3d localization.
- * 
- * @param <T> camera calibration type
  */
 public class GenericProjectionFactor3Cal3Fisheye extends NonlinearFactor
         implements GenericProjectionFactor3<Cal3Fisheye> {

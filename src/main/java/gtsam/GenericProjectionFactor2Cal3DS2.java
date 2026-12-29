@@ -19,8 +19,6 @@ import org.team100.foreign.Lib;
  * many landmarks (tags), and allow the relative pose of target and camera
  * to vary (i.e. the "chessboard dance"). Each camera frame uses a different
  * pose variable. All frames use the same calibration variable.
- * 
- * @param <T> camera calibration type
  */
 public class GenericProjectionFactor2Cal3DS2 extends NonlinearFactor implements GenericProjectionFactor2<Cal3DS2> {
     private enum FF {

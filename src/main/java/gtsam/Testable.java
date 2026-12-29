@@ -14,6 +14,7 @@ import gtsam.noiseModel.Gaussian;
 public class Testable {
     private enum FF {
         Testable_assert_equal_Cal3DS2(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),
+        Testable_assert_equal_Cal3Fisheye(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),
         Testable_assert_equal_Double(JAVA_BOOLEAN, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE),
         Testable_assert_equal_Gaussian(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),
         Testable_assert_equal_Matrix(JAVA_BOOLEAN, ADDRESS, ADDRESS, JAVA_DOUBLE),
@@ -52,6 +53,10 @@ public class Testable {
 
     public static boolean assert_equal(Cal3DS2 expected, Cal3DS2 actual) {
         return (boolean) FF.Testable_assert_equal_Cal3DS2.invoke(expected.ptr, actual.ptr, 1e-9);
+    }
+
+    public static boolean assert_equal(Cal3Fisheye expected, Cal3Fisheye actual, double tol) {
+        return (boolean) FF.Testable_assert_equal_Cal3Fisheye.invoke(expected.ptr, actual.ptr, tol);
     }
 
     public static boolean assert_equal(double expected, double actual, double tol) {

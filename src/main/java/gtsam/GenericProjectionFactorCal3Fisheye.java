@@ -17,8 +17,6 @@ import org.team100.foreign.Lib;
  * The purpose of this factor is determining the "map" of landmarks while
  * "localizing" the camera within it: Simultaneous Localization and Mapping
  * ("SLAM").
- * 
- * @param <T> camera calibration type
  */
 public class GenericProjectionFactorCal3Fisheye extends NonlinearFactor implements GenericProjectionFactor<Cal3Fisheye> {
     private enum FF {
