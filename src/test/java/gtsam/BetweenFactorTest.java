@@ -50,7 +50,7 @@ public class BetweenFactorTest {
         double measured = 0.0;
         shared_ptr<BetweenFactorDouble> factor = BetweenFactorDouble.newBetweenFactorDouble(
                 new Key(1), new Key(2), measured, model);
-        Vector1 error = factor.get().evaluateError(0, 1);
+        Vector1 error = factor.get().evaluateError(0.0, 1.0);
         assertTrue(assert_equal(new Vector1(1), error, 1e-9));
     }
 
